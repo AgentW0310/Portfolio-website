@@ -2145,3 +2145,53 @@ figure { margin: 0; }
 @media (max-width: 700px) {
   .hero--after-gameplay .hero__video { object-position: 76% center; }
 }
+
+/* One pill and line-icon language, from navigation to in-photo actions. */
+.action-arrow { display: inline-block; width: 14px; height: 14px; flex: 0 0 14px; vertical-align: -.15em; }
+.action-arrow--left { transform: rotate(180deg); }
+.contact-pill, .hero__action, .project__link, .commercial-intro__link,
+.project-index__view, .back-link, .case-video__head a, .showcase-arrow {
+  border: 1px solid rgba(255,255,255,.34);
+  border-radius: 999px;
+  background: rgba(15,17,18,.32);
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+  color: #f5f6f4;
+  align-items: center;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .22s ease;
+}
+.hero__action { letter-spacing: .055em; font-weight: 550; gap: 12px; }
+.hero__action--primary { background: rgba(54,56,57,.46); border-color: rgba(255,255,255,.59); }
+.project__link, .commercial-intro__link, .back-link, .case-video__head a {
+  display: inline-flex;
+  width: max-content;
+  max-width: 100%;
+  padding: 8px 13px;
+  gap: 10px;
+}
+.back-link { min-height: 37px; }
+.project-detail__next strong { display: flex; align-items: center; gap: .52em; }
+.showcase-arrow { width: 48px; height: 48px; color: #fff; }
+.showcase-arrow::before { content: none; }
+.showcase-arrow--left { left: 18px; }
+.showcase-arrow--right { right: 18px; }
+.showcase-arrow .action-arrow { width: 18px; height: 18px; }
+.contact-pill:focus-visible, .showcase-arrow:focus-visible, .back-link:focus-visible {
+  outline: 2px solid #f1c58c;
+  outline-offset: 4px;
+}
+@media (hover: hover) {
+  .contact-pill:hover, .hero__action:hover, .showcase-arrow:hover, .back-link:hover,
+  .case-video__head a:hover, .project-index__card:hover .project-index__view {
+    background: rgba(244,246,245,.94);
+    border-color: rgba(255,255,255,.84);
+    color: #111515;
+  }
+}
+@media (max-width: 700px) {
+  .hero__action { padding-inline: 14px; gap: 9px; min-height: 44px; }
+  .showcase-arrow { width: 44px; height: 44px; }
+  .showcase-arrow--left { left: max(8px,env(safe-area-inset-left)); }
+  .showcase-arrow--right { right: max(8px,env(safe-area-inset-right)); }
+  .contact-pill { min-height: 38px; }
+}

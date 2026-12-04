@@ -463,8 +463,14 @@ function GameplayExperience({ project }) {
   )
 }
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>
+function Arrow({ direction = 'diagonal' }) {
+  return (
+    <svg className={`action-arrow action-arrow--${direction}`} aria-hidden="true" focusable="false"
+      viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor"
+      strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d={direction === 'diagonal' ? 'M4 12 12 4M5 4h7v7' : 'M3 8h10m-4-4 4 4-4 4'} />
+    </svg>
+  )
 }
 
 function App() {
@@ -691,7 +697,7 @@ function App() {
             >
               <span>0{index + 1}</span>
               <strong>{label}</strong>
-              <i aria-hidden="true">↗</i>
+              <i aria-hidden="true"><Arrow /></i>
             </button>
           ))}
         </nav>
@@ -705,7 +711,7 @@ function App() {
         <>
           <section className="project-detail">
             <div className="case-study shell">
-              <button className="back-link" onClick={openProjectIndex}>← {ui.backProjects}</button>
+              <button className="back-link" onClick={openProjectIndex}><Arrow direction="left" />{ui.backProjects}</button>
               <div className="case-study__meta">
                 <span>{activeProject.no} / {projectCount}</span>
                 <span>{activeProject.type}</span>
@@ -781,11 +787,11 @@ function App() {
             <nav className="project-detail__next shell" aria-label="Project navigation">
               <button onClick={() => openProject(previousProject.id)}>
                 <small>{ui.previousProject}</small>
-                <strong>← {previousProject.title}</strong>
+                <strong><Arrow direction="left" />{previousProject.title}</strong>
               </button>
               <button onClick={() => openProject(nextProject.id)}>
                 <small>{ui.nextProject}</small>
-                <strong>{nextProject.title} →</strong>
+                <strong>{nextProject.title}<Arrow direction="right" /></strong>
               </button>
             </nav>
           </section>
@@ -797,7 +803,7 @@ function App() {
       ) : isProjectIndex ? (
         <>
           <section className="project-index shell">
-            <button className="back-link" onClick={() => openHome()}>← {ui.backHome}</button>
+            <button className="back-link" onClick={() => openHome()}><Arrow direction="left" />{ui.backHome}</button>
             <div className="section-label">{t.projectsLabel}</div>
             <div className="project-index__heading">
               <h1>{t.nav[1]}</h1>
@@ -836,7 +842,7 @@ function App() {
       ) : isCommercialIndex ? (
         <>
           <section className="project-index commercial-work-index shell">
-            <button className="back-link" onClick={() => openHome()}>← {ui.backHome}</button>
+            <button className="back-link" onClick={() => openHome()}><Arrow direction="left" />{ui.backHome}</button>
             <div className="section-label">{t.commercialLabel}</div>
             <div className="project-index__heading">
               <h1>{ui.commercialTitle}</h1>
@@ -881,7 +887,7 @@ function App() {
       ) : isCommercial ? (
         <>
           <section className="commercial-page__hero shell">
-            <button className="back-link" onClick={() => openCommercial()}>← {ui.backCommercial}</button>
+            <button className="back-link" onClick={() => openCommercial()}><Arrow direction="left" />{ui.backCommercial}</button>
             <div className="section-label">{t.commercialLabel}</div>
             <div className="commercial-page__heading">
               <ScrollReveal as="h1" lang={lang} baseRotation={1.4} blurStrength={5}>
@@ -1057,13 +1063,13 @@ function App() {
             onClick={() => goToShowcaseSlide(showcaseIndex - 1, true)}
             disabled={showcaseIndex === 0}
             aria-label={ui.previousSlide}
-          ><span className="showcase-arrow__chevron" /></button>
+          ><Arrow direction="left" /></button>
           <button
             className="showcase-arrow showcase-arrow--right"
             onClick={() => goToShowcaseSlide(showcaseIndex + 1, true)}
             disabled={showcaseIndex === showcaseProjects.length}
             aria-label={ui.nextSlide}
-          ><span className="showcase-arrow__chevron" /></button>
+          ><Arrow direction="right" /></button>
 
           <div className="project-scroll__ui shell">
             <div className="project-scroll__count">
@@ -1162,13 +1168,13 @@ function App() {
           onClick={() => goToCommercialSlide(commercialIndex - 1)}
           disabled={commercialIndex === 0}
           aria-label={ui.previousSlide}
-        ><span className="showcase-arrow__chevron" /></button>
+        ><Arrow direction="left" /></button>
         <button
           className="showcase-arrow showcase-arrow--right"
           onClick={() => goToCommercialSlide(commercialIndex + 1)}
           disabled={commercialIndex === commercialKeys.length}
           aria-label={ui.nextSlide}
-        ><span className="showcase-arrow__chevron" /></button>
+        ><Arrow direction="right" /></button>
         <div className="commercial-showcase__ui shell">
           <span>{commercialIndex === 0 ? '01 / 05' : `0${commercialIndex + 1} / 05`}</span>
           <div className="project-scroll__dots">
