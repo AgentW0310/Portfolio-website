@@ -161,13 +161,13 @@ export const afterGameplay = {
     "id": "after-gameplay",
     "no": "05",
     "title": "AFTER GAMEPLAY",
-    "subtitle": "游戏之后的触觉暂停",
-    "type": "触觉造物",
+    "subtitle": "游戏退场，触感接续",
+    "type": "触感物件",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "游戏已经结束，节奏却还留在身上。AFTER GAMEPLAY 把熟悉的游戏装备转化成六件可以持握、触碰和使用的物件。不必离开喜欢的游戏世界，也能借一次短暂的停顿，把注意力重新带回身体。",
+    "statement": "游戏关掉了，节奏却还留在身上。我把熟悉的游戏装备做成六件可以握住、触碰和试用的物件。不必告别游戏，只是把注意力从屏幕拉回手上。",
     "details": [
-      "榉木、深色皮革和黄铜串起六件作品。皮鞘、握柄和背带改变了物件被携带、持握和取出的方式。这不是另一套游戏规则：每个动作都可以跳过、重复，或者随时停下。"
+      "六件作品都用了榉木、深色皮革和黄铜。皮鞘、把手和背带保留了游戏装备的携带方式，也引出了取出、握住和使用的动作。"
     ],
     "focus": "游戏 · 触感 · 注意力",
     "media": [
@@ -188,16 +188,16 @@ export const afterGameplay = {
       "Wisp：绿色背景上的细柄白羽工具",
       "Afterglow：悬挂在深色皮套里的琥珀色油瓶"
     ],
-    "projectIntro": "关于身体、身份与其周围系统的精选作品。",
+    "projectIntro": "从贴身佩戴到参与式表演，这些作品从身体出发，追问我们如何看待自己，又如何被规则塑造。",
     "photoCredit": "摄影：刘庄威 · 模特：Aikeda Alifu",
     "experience": {
-      "title": "六步体验",
-      "intro": "这是一个可选的顺序。每一步都可以跳过、重复，或随时停下。",
+      "title": "六件物件，六个动作",
+      "intro": "可以按顺序体验，也可以任选一个动作，重复或随时停下。",
       "steps": [
         {
           "name": "Anchor",
           "verb": "按压",
-          "note": "先从熟悉的按键开始。这里没有要达到的分数。",
+          "note": "按一下熟悉的按钮。这一次，不用追分。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/anchor.jpg",
@@ -212,7 +212,7 @@ export const afterGameplay = {
         {
           "name": "Pulse",
           "verb": "轻敲",
-          "note": "将重复的点击换成手心感受到的软垫轻敲。",
+          "note": "用软垫轻敲手心，感受触碰的节奏。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/pulse-use.jpg",
@@ -231,7 +231,7 @@ export const afterGameplay = {
         {
           "name": "Drift",
           "verb": "滚动",
-          "note": "让一次次独立的轻敲变成连贯的滚动。",
+          "note": "沿着皮肤慢慢滚过去，让一下一下的节拍连起来。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/drift-use.jpg",
@@ -250,7 +250,7 @@ export const afterGameplay = {
         {
           "name": "Interval",
           "verb": "观看",
-          "note": "持握沙漏，看沙子落下，不必等到它流完。",
+          "note": "把沙漏立在手里，看沙落下。不必等到最后一粒。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -269,7 +269,7 @@ export const afterGameplay = {
         {
           "name": "Wisp",
           "verb": "轻触",
-          "note": "用羽毛轻触皮肤，再转入最后的涂油动作。",
+          "note": "让羽毛轻轻掠过皮肤。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/wisp-model.jpg",
@@ -288,7 +288,7 @@ export const afterGameplay = {
         {
           "name": "Afterglow",
           "verb": "涂抹",
-          "note": "从皮套中取出琥珀橙色的瓶子，打开后将少量玫瑰按摩油滚涂在皮肤上。动作结束后，气味还会留一会儿。",
+          "note": "从皮套里取出橙色小瓶，用滚珠把少量玫瑰按摩油涂在皮肤上。动作停了，香气还在。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/afterglow-bottle.jpg",
@@ -319,13 +319,13 @@ export const afterGameplay = {
     "id": "after-gameplay",
     "no": "05",
     "title": "AFTER GAMEPLAY",
-    "subtitle": "遊戲之後的觸覺暫停",
-    "type": "觸覺造物",
+    "subtitle": "遊戲退場，觸感接續",
+    "type": "觸感物件",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "遊戲已經結束，節奏卻還留在身上。AFTER GAMEPLAY 把熟悉的遊戲裝備轉化成六件可以持握、觸碰和使用的物件。不必離開喜歡的遊戲世界，也能藉一次短暫的停頓，把注意力重新帶回身體。",
+    "statement": "遊戲關掉了，節奏卻還留在身上。我把熟悉的遊戲裝備做成六件能拿在手裡、觸碰和試用的物件。不必告別遊戲，只是把注意力從螢幕拉回手上。",
     "details": [
-      "櫸木、深色皮革和黃銅串起六件作品。皮鞘、握柄和背帶改變了物件被攜帶、持握和取出的方式。這不是另一套遊戲規則：每個動作都可以跳過、重複，或者隨時停下。"
+      "六件作品都使用櫸木、深色皮革和黃銅。皮鞘、握柄和背帶保留了遊戲裝備的攜帶方式，也帶出取出、握住和使用的動作。"
     ],
     "focus": "遊戲 · 觸感 · 注意力",
     "media": [
@@ -346,16 +346,16 @@ export const afterGameplay = {
       "Wisp：綠色背景上的細柄白羽工具",
       "Afterglow：懸掛在深色皮套裡的琥珀色油瓶"
     ],
-    "projectIntro": "關於身體、身份與其周圍系統的精選作品。",
+    "projectIntro": "從貼身佩戴到參與式表演，這些作品從身體出發，追問我們如何看待自己，又如何受到規則影響。",
     "photoCredit": "攝影：劉莊威 · 模特：Aikeda Alifu",
     "experience": {
-      "title": "六步體驗",
-      "intro": "這是一個可選的順序。每一步都可以跳過、重複，或隨時停下。",
+      "title": "六件物件，六個動作",
+      "intro": "可以照順序體驗，也可以任選一個動作，重複或隨時停下。",
       "steps": [
         {
           "name": "Anchor",
           "verb": "按壓",
-          "note": "先從熟悉的按鍵開始。這裡沒有要達到的分數。",
+          "note": "按一下熟悉的按鈕。這次不用追分。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/anchor.jpg",
@@ -370,7 +370,7 @@ export const afterGameplay = {
         {
           "name": "Pulse",
           "verb": "輕敲",
-          "note": "將重複的點擊換成手心感受到的軟墊輕敲。",
+          "note": "用軟墊輕敲掌心，感受碰觸的節奏。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/pulse-use.jpg",
@@ -389,7 +389,7 @@ export const afterGameplay = {
         {
           "name": "Drift",
           "verb": "滾動",
-          "note": "讓一次次獨立的輕敲變成連貫的滾動。",
+          "note": "沿著皮膚緩緩滾動，讓一下又一下的節拍接起來。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/drift-use.jpg",
@@ -408,7 +408,7 @@ export const afterGameplay = {
         {
           "name": "Interval",
           "verb": "觀看",
-          "note": "持握沙漏，看沙子落下，不必等到它流完。",
+          "note": "把沙漏立在手裡，看沙落下。不必等到最後一粒。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -427,7 +427,7 @@ export const afterGameplay = {
         {
           "name": "Wisp",
           "verb": "輕觸",
-          "note": "用羽毛輕觸皮膚，再轉入最後的塗油動作。",
+          "note": "讓羽毛輕輕拂過皮膚。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/wisp-model.jpg",
@@ -446,7 +446,7 @@ export const afterGameplay = {
         {
           "name": "Afterglow",
           "verb": "塗抹",
-          "note": "從皮套中取出琥珀橙色的瓶子，打開後將少量玫瑰按摩油滾塗在皮膚上。動作結束後，氣味還會留一會兒。",
+          "note": "從皮套裡取出橙色小瓶，用滾珠將少量玫瑰按摩油塗在皮膚上。動作停了，香氣還在。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/afterglow-bottle.jpg",
@@ -477,13 +477,13 @@ export const afterGameplay = {
     "id": "after-gameplay",
     "no": "05",
     "title": "AFTER GAMEPLAY",
-    "subtitle": "ゲームのあと、触覚がつくるひと休み",
-    "type": "触覚のオブジェクト",
+    "subtitle": "ゲームのあと、手ざわりに戻る",
+    "type": "手で触れるオブジェ",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "ゲームを終えても、そのリズムは身体に残る。AFTER GAMEPLAY は、見慣れたゲームの装備を、握る、触れる、動かすための六つの道具へと作り替えた。好きな世界から離れることを求めず、短い休止を通して注意を身体へと戻す試みである。",
+    "statement": "ゲームを終えても、そのリズムは身体に残っている。見慣れたゲームの装備を、握る、触れる、動かすための６つの道具に仕立てた。遊びを手放す必要はない。画面から手元へ、少しだけ意識を戻してみる。",
     "details": [
-      "ブナ材、濃色の革、真鍮が六つの道具をつなぐ。鞘や持ち手、ストラップが、携帯し、握り、取り出す動作を形づくる。これは新しいルールではない。どの動作も、飛ばしたり、繰り返したり、途中でやめたりできる。"
+      "ブナ材、濃い色の革、真鍮を６点に共通して使った。鞘や持ち手、ストラップは、装備を持ち歩く姿を残しながら、取り出す、握る、動かすという一連の動作につながっている。"
     ],
     "focus": "ゲーム · 触覚 · 注意",
     "media": [
@@ -504,16 +504,16 @@ export const afterGameplay = {
       "緑を背景にした細い柄と白い羽根の Wisp",
       "濃色の革ケースに吊るした琥珀色のオイル容器、Afterglow"
     ],
-    "projectIntro": "身体、アイデンティティ、そしてそれらを取り巻く仕組みをめぐる作品。",
+    "projectIntro": "身に着けるオブジェから参加型のパフォーマンスまで。身体を起点に、自分自身の見方や、私たちを取り巻くルールを問い直す。",
     "photoCredit": "撮影：Zhuangwei Liu · モデル：Aikeda Alifu",
     "experience": {
-      "title": "六つの動作",
-      "intro": "順序は一例です。どの動作も、飛ばす、繰り返す、途中でやめることができます。",
+      "title": "６つの道具、６つの動作",
+      "intro": "順番は目安。好きな動作から始めても、繰り返しても、途中で終えてもいい。",
       "steps": [
         {
           "name": "Anchor",
           "verb": "押す",
-          "note": "慣れ親しんだクリックから始める。目標スコアはない。",
+          "note": "なじみのあるボタンを押す。ここではスコアを競わない。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/anchor.jpg",
@@ -528,7 +528,7 @@ export const afterGameplay = {
         {
           "name": "Pulse",
           "verb": "たたく",
-          "note": "繰り返すクリックを、手のひらへ伝わる軽い打音に変える。",
+          "note": "パッドで手のひらをそっとたたき、触れたときのリズムを感じる。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/pulse-use.jpg",
@@ -547,7 +547,7 @@ export const afterGameplay = {
         {
           "name": "Drift",
           "verb": "転がす",
-          "note": "一つひとつの打音を、途切れない転がりに変える。",
+          "note": "肌の上でゆっくり転がす。一拍ずつのリズムが、ひと続きの動きに変わる。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/drift-use.jpg",
@@ -566,7 +566,7 @@ export const afterGameplay = {
         {
           "name": "Interval",
           "verb": "見る",
-          "note": "砂時計を持って砂が落ちるのを見る。落ちきるまで待つ必要はない。",
+          "note": "砂時計を手に立て、砂が落ちるのを眺める。最後まで待たなくていい。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -585,7 +585,7 @@ export const afterGameplay = {
         {
           "name": "Wisp",
           "verb": "触れる",
-          "note": "オイルを使う前に、羽根で肌をそっとなでる。",
+          "note": "羽根で肌をそっとなでる。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/wisp-model.jpg",
@@ -604,7 +604,7 @@ export const afterGameplay = {
         {
           "name": "Afterglow",
           "verb": "塗る",
-          "note": "革ケースから琥珀色のボトルを出し、少量のローズオイルを肌に転がして塗る。動作が終わったあとも香りが残る。",
+          "note": "革のケースから橙色の小瓶を取り出し、ロールオンでバラのマッサージオイルを少し塗る。手を止めたあとも、香りは残る。",
           "photos": [
             {
               "src": "/assets/projects/after-gameplay/afterglow-bottle.jpg",

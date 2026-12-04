@@ -238,29 +238,27 @@ const copy = {
     copyright: '© 2026 ZHUANGWEI LIU. ALL RIGHTS RESERVED.',
   },
   zh: {
-    nav: ['首页', '精选项目', '商业作品', '关于我'],
-    contact: '联系我',
+    nav: ["首页", "精选作品", "商业项目", "关于我"],
+    contact: "联系我",
     eyebrow: '珠宝 · 时尚物件 · 当代艺术',
     heroTitle: ['物件', '成为', '身份'],
     heroSub: '刘庄威以可穿戴物件为媒介，探触欲望、身份与身体周围悄然运作的社会秩序。',
     swipe: '左右滑动浏览',
     aboutLabel: '01 — 个人简介',
-    aboutTitle: '游走于珠宝的亲密尺度与表演的公共场域之间。',
-    aboutBody:
-      '我创作珠宝、配饰与物件，但起点往往不是某种具体形态，而是被压低的情绪、人与人之间的距离，或一个迟迟没有答案的问题。制作让这些不易言说的感受有了可以触碰的形体；我借此与它们保持距离，重新审视，再以另一种方式带回现实。',
-    aboutSecond:
-      '我在中国成长并接受设计教育，之后来到伦敦继续创作。我偏爱那些不急于给出解释的作品：形态精确，却保留未被封闭的余地；尺度亲密，同时意识到身体之外仍有秩序在运作。在独立创作与商业开发之间，我寻找感受力、结构和生产现实能够共存的位置。',
-    based: '伦敦 · 开放设计、艺术与品牌合作',
-    experience: '经历节选',
-    autobiographyTitle: '在反差之间建立自我',
+    aboutTitle: "从贴近身体的珠宝，到面向观众的表演",
+    aboutBody: "我做珠宝、配饰，也做可以拿在手里或戴在身上的物件。创作常常不是从一个形状开始，而是从某种说不出口的情绪、人与人之间的距离，或一个一直没想通的问题开始。做成实物之后，我就能把它放在面前，重新观察。",
+    aboutSecond: "我在中国学习设计，后来到伦敦继续创作。我喜欢形态清晰、却不把意思说尽的作品。它们可以贴近身体，也可以追问身体之外的规则。在独立创作和产品开发之间，我一直在想，怎样让感受、结构和实际生产彼此支持。",
+    based: "现居伦敦 · 欢迎设计、艺术与品牌合作",
+    experience: "主要经历",
+    autobiographyTitle: "在不同兴趣之间，找到自己的方法",
     autobiography: [
-      '我从不把自己视为传统意义上的设计师。设计是我理解世界的方式之一，却不是唯一的语言。我的好奇心经常越过专业边界，延伸到音乐、语言、漫画、身体训练、营养，以及对人和社会的细微观察。它们没有构成一条笔直而整齐的路，却共同塑造了我感知、学习和创造事物的方式。',
-      '我没有接受过系统的乐理训练，但可以凭借反复聆听，将一首流行歌曲中的旋律、节奏、音色与编排逐层拆解，并完成高度接近原作的扒带。对我而言，这不仅是一种听觉能力，更像是对结构的本能追踪——从复杂的信息中辨认秩序，再将它重新搭建起来。这种能力也延伸到了我的设计实践：我习惯先观察那些不易被说出的关系，再寻找适合它们的材料、形态和表达方式。',
-      '我与语言的关系也沿着一条非典型的路径发展。没有系统课程，我主要通过音乐、影像和对语境的长期留意来学习。久而久之，我能够理解大部分日常粤语内容，也可以用日语进行简单交流。吸引我的不只是词汇，还有一种语言承载的情绪节奏与思考方式。每走进一种新的语言，都像是暂时借用了另一种感官。',
-      '与此同时，我也进行漫画创作。漫画让我思考画面、时间与叙事之间的关系：一个动作如何被切分，一种情绪如何停留在沉默的格子里，一个没有被画出的瞬间又如何由观看者自行补全。健身训练与饮食研究则让我从另一种尺度理解身体。我持续学习训练结构、恢复机制和营养搭配，并将它们落实于自己的日常实践。身体对我而言并非抽象的载体，而是一套会疲劳、适应、抵抗和重建的真实系统。这也影响了我对珠宝与可穿戴物件的理解——它们不是被放置在身体表面的装饰，而是会与重量、动作、触觉和心理边界发生关系的存在。',
-      '这些身份之间存在明显的反差，但我从未试图将它们整理成一个过分工整的标签。我更愿意把自己理解为一个持续学习、拆解与重组的人。广泛的兴趣有时意味着绕远路，却也让我不容易被单一专业的惯性限制。我可以在感性与结构、幻想与生产、个人经验与公共语境之间不断转换。',
-      '我的人生没有沿着一条按部就班的路线展开。我经历过一些多数人若有选择，大概不会愿意承受的事情。但我不希望用苦难解释自己，也不打算把它们变成供人观看的叙事。它们属于我，却不定义我。我更愿意感谢那些经历留下的敏感、韧性与判断力——它们让我能够在不确定中继续工作，在没有现成答案时建立自己的秩序，也让我至今仍愿意学习、保持好奇并继续创造。',
-      '对我而言，重要的从来不是掌握了多少看似无关的技能，而是始终相信：不同知识之间，在被看见以前就已经存在连接。我的实践正发生在这些连接之中——声音与形态、语言与身份、身体与物件，以及个人经验与更广阔的现实之间。',
+      "我不太把自己看成传统意义上的设计师。设计是我认识世界的一种方式，音乐、语言、漫画和训练也是。它们看似不相干，却都影响我观察和制作的方式。",
+      "我没有系统学过乐理，但会反复听一首歌，把旋律、节奏、音色和编曲拆开，再试着复原。在设计里我也会这样做：先找出各部分之间的关系，再决定用什么材料、形态和表达方式。",
+      "我学语言也主要靠听歌、看片和留意真实对话。现在我大致能听懂日常粤语，也能用日语简单交流。除了词义，我更在意一句话的节奏，以及同一件事在不同语言里会怎么说。",
+      "画漫画时，我要决定一个动作分成几格，在哪里停顿，又把哪些瞬间留给读者补上。训练和饮食则让我看到身体如何疲劳、恢复和适应。这些经验让我把珠宝和配饰看成与身体一起活动的东西，而不只是表面的装饰。",
+      "这些兴趣有时让我绕远路，也让我不必只从一个专业的角度看问题。我喜欢在直觉与结构、想象与生产、个人经验与公共议题之间来回切换。",
+      "有些经历改变了我，但我不想用它们解释自己，也不觉得必须把它们讲出来。它们留下的敏感、韧性和判断力，让我在没有现成答案的时候仍愿意动手试。",
+      "听过的声音、学过的语言、身体的感受，都可能在同一件作品里相遇。这些看似无关的经验怎样发生联系，是我一直想弄明白的事。",
     ],
     exp: [
       ['BeJustHuG / BJHG', '产品与配饰设计师', '2025 — 2026'],
@@ -268,78 +266,74 @@ const copy = {
       ['伦敦艺术大学——伦敦时装学院', 'MA Fashion Artefact / 时尚手工艺品', '2022 — 2026'],
       ['北京服装学院', '产品设计（珠宝）本科', '2017 — 2021'],
     ],
-    projectsLabel: '02 — 精选项目',
-    projectsTitle: '测试身体与社会之间边界的物件。',
-    view: '进入项目',
+    projectsLabel: "02 / 精选作品",
+    projectsTitle: "身体与社会之间的物件",
+    view: "查看作品",
     projectIntro: '以下四个项目来自本次提供的完整作品集。网站将调研压缩为清晰的创作命题，把视觉重心留给最终作品与成品摄影。',
     projects: [
       {
         id: 'forbidden-fruit',
         no: '01',
         title: 'Forbidden Fruit',
-        subtitle: '禁令之下的欲望',
-        type: '可穿戴物件 · 珠宝',
+        subtitle: "越是禁止，越想靠近",
+        type: "可佩戴物件 · 珠宝",
         year: '2021',
         cover: '/assets/projects/forbidden-fruit/cover.png',
-        statement:
-          '《Forbidden Fruit》讨论保护如何逐渐变成禁令，以及禁令又如何反过来放大欲望。苹果在这里象征知识、诱惑与越界，这组矛盾最终被凝结为一件可以靠近、触碰和佩戴的物件。',
+        statement: "当保护变成禁令，人会不会更想靠近被禁止的东西？我用一颗可以触碰和佩戴的苹果，把好奇和迟疑放到同一个动作里。",
         details: [
-          '项目源于我对中国尚未建立文化产品分级制度的思考。电影、游戏等作品一旦包含部分成人元素，往往面对的不是按受众年龄进行分类，而是“一刀切”式的不予引进，甚至封锁相关内容。这样的处理方式促使我重新审视保护与禁止之间的边界：当内容以保护之名从视野中消失，禁令本身反而可能放大人们对未知事物的好奇。我试图捕捉人在边界附近反复试探时，吸引、迟疑与紧张同时发生的心理状态。',
-          '苹果同时指向知识、诱惑、堕落与罪。通过拼贴、绘画，以及气球与尖锐物逐渐靠近的张力实验，我将这种矛盾转译为珠宝：光滑表面邀请触碰，受到挤压的结构却让身体停留在靠近与克制之间。',
+          "这个项目从我对文化内容分级的疑问开始。面对含有成人元素的电影和游戏，如果没有按年龄区分，而是直接限制引进或访问，原本出于保护的措施也可能让人对看不见的内容更好奇。",
+          "苹果让我想到知识、诱惑和越界。我先做了拼贴和绘画，再观察气球与尖锐物逐渐靠近时的张力。最后，珠宝的光滑表面让人想伸手，受挤压的结构又让人下意识停住。",
         ],
-        focus: '禁令 · 欲望 · 越界',
+        focus: "禁令 · 欲望 · 越界",
         media: projectMedia.forbidden,
       },
       {
         id: 'flow',
         no: '02',
         title: 'Flow',
-        subtitle: '持续迁徙的身体',
-        type: '珠宝系列 · 身体物件',
+        subtitle: "在迁徙中流动的身体",
+        type: "珠宝系列 · 身体佩饰",
         year: '2020',
         cover: '/assets/projects/am-i-lost/cover.jpeg',
-        statement:
-          '《Flow》从春运期间持续发生的人口迁徙出发，将迁徙数据与人体血管系统并置。路线、循环与压力被转化为沿颈部、胸腔和四肢延伸的珠宝形态。',
+        statement: "我把春运的人口流动路线与人体血管图叠在一起，让城市之间的往返在颈部、胸口和四肢上显出形状。",
         details: [
-          '春运并不只是一场季节性的流动奇观，它映射着人们居住、工作与归属之间长期存在的距离。城乡发展差距使迁徙成为一种历史性的必然，数以亿计的人在两个或更多地点之间往返，仿佛始终处于一条没有终点的路线之中。',
-          '以北京与深圳为例，人口迁入迁出的数据形成从中心向外放射的网络，如同心脏将血液泵向身体各处。我将这些迁徙图谱与心脏、肺部、肩部、手臂、手腕和手指的血管走势并置，发展出分支、循环与蔓延的有机语言。佩戴者既是独立的身体，也成为庞大社会循环中持续移动的一个细胞。',
+          "春运让我看到，工作、生活和归属并不总在同一个地方。城乡发展的差距，使往返迁徙成为许多人的日常。",
+          "以北京和深圳为例，迁入、迁出的路线从城市中心向外延伸，让我想到心脏把血液送往全身。我把这些路线与不同部位的血管图并置，用分支和环形结构做成了佩饰。佩戴者既是独立的个体，也是这场流动中的一个细胞。",
         ],
-        focus: '迁徙 · 循环 · 身体地景',
+        focus: "迁徙 · 循环 · 身体",
         media: projectMedia.lost,
       },
       {
         id: 'dantes-game',
         no: '03',
         title: 'Dante’s Game',
-        subtitle: '谁在定义完美身体？',
-        type: '参与式表演 · 可穿戴系统',
+        subtitle: "谁来定义理想的身体？",
+        type: "参与式表演 · 可穿戴系统",
         year: '2021',
         cover: '/assets/projects/dantes-game/face.jpeg',
-        statement:
-          '《Dante’s Game》追问：我们用来观看和评判身体的标准究竟由谁决定？参与者按照各自的审美修改图像，这些修改随后被制作成轻质穿戴物，并进入一场围绕比较、规训与身体交换展开的参与式游戏。',
+        statement: "四位参与者按各自的审美修改我的照片。我把修改过的轮廓做成轻质穿戴物，再请他们带着这些物件进入一场关于比较和交换的游戏。",
         details: [
-          '前期问卷围绕人们对五官与身体的不满、他人评价带来的影响，以及审美究竟源于个人判断还是既定社会规则展开。我没有把答案仅仅视作统计结果，而是构建了一个由规则制定者 Dante 支配的想象世界，让审美判断成为一套可以被参与和执行的制度。',
-          '四位参与者依照自己的标准修改我的面部与身体照片。我提取被改变的形态，将其制作成分布于头部、肩部、腰部、臀部和脚部的轻质树脂穿戴物，再通过四阶段游戏归还给参与者。计分、身体交换与追逐规则揭示了个人偏好如何迅速转化为等级、规训与控制。',
+          "我先用问卷了解人们怎么看自己的五官和身体，以及别人的评价如何影响他们。我设定了一个名叫 Dante 的规则制定者，让原本说不清的审美标准变成可执行的游戏规则。",
+          "参与者戴上由他们自己修改的轮廓制成的树脂物件，分别装在头、肩、腰、臀和脚上。游戏分为四个阶段；计分、交换与追逐让个人偏好一步步变成排序和约束。",
         ],
         videoId: 'lQP3Si30ioM',
-        focus: '观看 · 规训 · 参与式表演',
+        focus: "审美标准 · 规训 · 参与式表演",
         media: projectMedia.dante,
       },
       {
         id: 'peeping',
         no: '04',
         title: 'Peeping',
-        subtitle: '观看与被观看的距离',
-        type: '互动穿戴 · 动态物件',
+        subtitle: "谁在看，谁被看见？",
+        type: "互动佩饰 · 动态装置",
         year: '2021',
         cover: '/assets/projects/peeping/cover.jpg',
-        statement:
-          '《Peeping》关注数据时代的隐私边界，以及人们窥探他者生活的冲动。距离传感器驱动折叠结构，让“靠近”本身成为观察者、物件与被观看身体之间一次令人不安的互动。',
+        statement: "当有人靠近，佩戴者身上的折纸结构就会展开或收拢。一个通常不被察觉的动作，在这里有了看得见的后果。",
         details: [
-          '项目始于人试图进入他者内心的欲望，以及这种欲望如何逐渐演变为控制。在海量数据塑造的环境中，隐私变得越来越容易被接近，妥协也成为日常。《Peeping》将这种不可见的状态转化为一次真实的身体遭遇。',
-          '距离传感器读取另一个身体的靠近，并驱动舵机旋转；鱼线随之拉动折纸结构，使穿戴物展开、收缩并作出反应。观察者的移动因此成为作品的一部分：观看不再是被动行为，每一次靠近都会在被观看的身体上留下可见回应。',
+          "我想讨论的不是看与不看，而是好奇何时变成窥探。在个人信息越来越容易被掌握的环境里，我用一次面对面的接近来呈现这种变化。",
+          "距离传感器感知来人的位置，驱动舵机，让鱼线牵动折纸结构。观看者每靠近一步，佩戴者身上都会发生变化。到这时，看的人也成了作品的一部分。",
         ],
-        focus: '隐私 · 凝视 · 感应',
+        focus: "隐私 · 凝视 · 感应",
         media: projectMedia.peeping,
       },
     ],
@@ -350,45 +344,45 @@ const copy = {
       ['The Lipsticks', '产品概念', '以模块化结构重构彩妆物件的开启、组合与使用方式', '/assets/projects/other/lipsticks.jpg'],
       ['Silver Bullet', '产品概念', '在精密结构与日常仪式之间展开的彩妆物件', '/assets/projects/other/silver-bullet.jpg'],
     ],
-    commercialLabel: '03 — 商业作品',
+    commercialLabel: "03 / 商业项目",
     commercialTitle: ['形', '随意', '生'],
     displayName: '刘 庄威',
-    commercialIntro: '涵盖配饰、珠宝、礼赠与穿戴科技的品牌项目与产品实践。',
+    commercialIntro: "从珠宝、配饰到节日礼盒和可穿戴设备，这些项目记录了我如何把设计推进到打样与生产。",
     commercial: {
       dunhuang: {
         title: 'BJHG × 敦煌博物馆',
-        subtitle: '重构节日仪式',
+        subtitle: "把敦煌图案带进一场新年游戏",
         year: '2025',
         type: '新年礼盒 · 产品与视觉开发',
-        body: '以当代游戏仪式重新组织敦煌的视觉记忆。项目贯穿图形语言、物件开发、包装、打样与最终影像，让文化线索进入可触碰、可使用的节日场景。',
+        body: "这是与敦煌博物馆合作的新年礼盒。我把敦煌图案融入桌游，再把同一套视觉用在配件、包装和成品摄影中，让礼盒拆开后也能玩起来。",
       },
       cap: {
         title: 'Wear for Fun',
-        subtitle: '流动中的态度',
+        subtitle: "复古运动帽的新比例",
         year: '2025',
         type: '配饰设计 · 产品开发',
-        body: '从帽型比例、刺绣位置、洗水色调到生产细节，完成一款带有复古运动气息的结构化卡车帽。',
+        body: "这是一款带复古运动风格的卡车帽。我调整了帽冠的比例、刺绣位置和水洗色泽，并跟进打样与生产细节。",
       },
       ring: {
         title: 'BJ Star Ring',
-        subtitle: '轨道中的符号',
+        subtitle: "把星形收进一枚戒指",
         year: '2025',
         type: '珠宝设计 · 三维开发',
-        body: '将星形压缩为流动而紧凑的雕塑体，在柔软表面与鲜明轮廓之间取得平衡。',
+        body: "我把星形收拢成一枚紧凑的戒指，让顺滑的曲面和清晰的轮廓同时保留下来。",
       },
       cat: {
         title: 'Black Cat Earrings',
-        subtitle: '动作中的角色',
+        subtitle: "会动的黑猫",
         year: '2025',
         type: '珠宝设计 · 产品开发',
-        body: '以两段式结构将黑猫转化为带有动作与反差的可佩戴角色，轻巧、克制而保留幽默。',
+        body: "耳环由两部分组成，佩戴时会随着动作轻轻摆动。用很少的线条留住黑猫的神态，也保留一点俏皮。",
       },
       hunger: {
         title: 'Of Hunger AI Earphones',
-        subtitle: '石、声音与身体',
+        subtitle: "石材、声音与佩戴",
         year: '2024',
         type: '供应链协同 · 形态优化 · 生产推进',
-        body: '在灰锆石与虎眼石两个版本中，我负责承接既有设计方向，推进供应商沟通、形态与佩戴关系优化，并协助产品从样品逐步走向可生产状态。',
+        body: "我在灰锆石和虎眼石两个版本的既有方案上，负责与供应商对接、调整外形和佩戴细节，并协助把样品推进到可生产的阶段。",
       },
     },
     practiceLabel: '03 — 创作实践',
@@ -399,7 +393,7 @@ const copy = {
       ['03', '三维开发', '使用 Rhino、Shapr3D 与 KeyShot，从草图、原型推进至完整形态与生产沟通。'],
       ['04', '视觉叙事', '通过造型、摄影、表演与空间展示，为物件建立连贯的视觉世界。'],
     ],
-    endSmall: '委托创作 · 品牌合作 · 工作机会',
+    endSmall: "创作委托、品牌合作与工作机会",
     endTitle: ['让新的', '语言', '发生。'],
     email: 'lzw0310lk@gmail.com',
     instagram: 'cheungway_lau',
@@ -674,7 +668,7 @@ function App() {
       <button
         className={`mobile-nav__backdrop ${mobileMenuOpen ? 'is-open' : ''}`}
         onClick={() => setMobileMenuOpen(false)}
-        aria-label={ui.backHome}
+        aria-label={ui.closeMenu}
         tabIndex={mobileMenuOpen ? 0 : -1}
       />
       <aside
@@ -682,7 +676,7 @@ function App() {
         id="mobile-navigation"
         aria-hidden={!mobileMenuOpen}
       >
-        <div className="mobile-nav__label">ZHUANGWEI LIU / NAVIGATION</div>
+        <div className="mobile-nav__label">ZHUANGWEI LIU / {ui.navigationLabel || ui.mainNavigation}</div>
         <nav aria-label={ui.mainNavigation}>
           {[
             [t.nav[0], () => openHome()],
@@ -749,7 +743,7 @@ function App() {
                 {activeProject.details?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
               </div>
               {activeProject.videoId && (
-                <section className="case-video" aria-label={`${activeProject.title} performance video`}>
+                <section className="case-video" aria-label={`${activeProject.title} · ${ui.gameDocumentation}`}>
                   <div className="case-video__head">
                     <span>{ui.gameDocumentation}</span>
                     <a href={`https://youtu.be/${activeProject.videoId}`} target="_blank" rel="noreferrer">
@@ -759,7 +753,7 @@ function App() {
                   <div className="case-video__frame">
                     <iframe
                       src={`https://www.youtube-nocookie.com/embed/${activeProject.videoId}?rel=0&modestbranding=1`}
-                      title={`${activeProject.title} game documentation`}
+                      title={`${activeProject.title} · ${ui.gameDocumentation}`}
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                       allowFullScreen
                       loading="lazy"
@@ -773,7 +767,7 @@ function App() {
                     <figure className={`gallery-item gallery-item--${galleryLayout(activeProject.id, index)}`} key={image}>
                       <img
                         src={image}
-                        alt={activeProject.mediaAlt?.[index] || `${activeProject.title} final photography ${index + 1}`}
+                        alt={activeProject.mediaAlt?.[index] || `${activeProject.title} · ${ui.galleryImage} ${index + 1}`}
                         loading={index < 2 ? 'eager' : 'lazy'}
                         fetchPriority={index === 0 ? 'high' : 'auto'}
                         decoding="async"
@@ -784,7 +778,7 @@ function App() {
               )}
               {activeProject.photoCredit && <p className="case-study__credit">{activeProject.photoCredit}</p>}
             </div>
-            <nav className="project-detail__next shell" aria-label="Project navigation">
+            <nav className="project-detail__next shell" aria-label={ui.projectNavigation}>
               <button onClick={() => openProject(previousProject.id)}>
                 <small>{ui.previousProject}</small>
                 <strong><Arrow direction="left" />{previousProject.title}</strong>
@@ -818,7 +812,7 @@ function App() {
                   key={project.id}
                 >
                   <figure>
-                    <img src={project.indexCover || project.cover} alt={project.mediaAlt?.[0] || `${project.title} final work`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                    <img src={project.indexCover || project.cover} alt={project.mediaAlt?.[0] || `${project.title} · ${ui.workImage}`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                     <span className="project-index__shade" />
                     <span className="project-index__number">{project.no} / {projectCount}</span>
                     <span className="project-index__view">{t.view}<Arrow /></span>
@@ -900,7 +894,7 @@ function App() {
           <nav className="commercial-index shell" aria-label={ui.commercialIndex}>
             {[
               ['hunger', 'Of Hunger'],
-              ['dunhuang', 'Dunhuang'],
+              ['dunhuang', ui.dunhuang],
               ['cap', 'Wear for Fun'],
               ['ring', 'BJ Star Ring'],
               ['cat', 'Black Cat'],
@@ -918,7 +912,7 @@ function App() {
           <section className="commercial-cases shell">
             <article className="commercial-case commercial-case--hunger" id="commercial-hunger">
               <div className="commercial-case__intro">
-                <span>01 / WEARABLE TECHNOLOGY</span>
+                <span>01 / {ui.wearableTechnology}</span>
                 <ScrollReveal as="h2" lang={lang} baseRotation={1} blurStrength={4}>
                   {t.commercial.hunger.title}
                 </ScrollReveal>
@@ -927,15 +921,15 @@ function App() {
               </div>
               <div className="hunger-editorial">
                 <div className="hunger-editorial__heroes">
-                  <figure><img src={commercialMedia.hunger[1]} alt="Of Hunger Grey Zircon campaign with logo" loading="lazy" /></figure>
-                  <figure><img src={commercialMedia.hunger[6]} alt="Of Hunger Tiger’s Eye campaign with logo" loading="lazy" /></figure>
+                  <figure><img src={commercialMedia.hunger[1]} alt={`Of Hunger · ${ui.grayZircon} · ${ui.campaign}`} loading="lazy" /></figure>
+                  <figure><img src={commercialMedia.hunger[6]} alt={`Of Hunger · ${ui.tigersEye} · ${ui.campaign}`} loading="lazy" /></figure>
                 </div>
                 <div className="hunger-editorial__pairs">
                   {[[0, 5], [2, 7], [3, 8], [4, 9]].map((pair, index) => (
                     <div className="hunger-editorial__pair" key={pair.join('-')}>
-                      <span>0{index + 1} / GREY ZIRCON — TIGER’S EYE</span>
-                      <figure><img src={commercialMedia.hunger[pair[0]]} alt={`Grey Zircon comparison ${index + 1}`} loading="lazy" /></figure>
-                      <figure><img src={commercialMedia.hunger[pair[1]]} alt={`Tiger’s Eye comparison ${index + 1}`} loading="lazy" /></figure>
+                      <span>0{index + 1} / {ui.grayZircon} / {ui.tigersEye}</span>
+                      <figure><img src={commercialMedia.hunger[pair[0]]} alt={`${ui.grayZircon} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
+                      <figure><img src={commercialMedia.hunger[pair[1]]} alt={`${ui.tigersEye} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
                     </div>
                   ))}
                 </div>
@@ -944,7 +938,7 @@ function App() {
 
             <article className="commercial-case" id="commercial-dunhuang">
               <div className="commercial-case__intro">
-                <span>02 / BRAND COLLABORATION</span>
+                <span>02 / {ui.brandCollaboration}</span>
                 <ScrollReveal as="h2" lang={lang} baseRotation={1} blurStrength={4}>
                   {t.commercial.dunhuang.title}
                 </ScrollReveal>
@@ -961,9 +955,9 @@ function App() {
             </article>
 
             {[
-              ['cap', '03 / ACCESSORY', commercialMedia.cap],
-              ['ring', '04 / JEWELRY', commercialMedia.ring],
-              ['cat', '05 / JEWELRY', commercialMedia.cat],
+              ['cap', `03 / ${ui.accessory}`, commercialMedia.cap],
+              ['ring', `04 / ${ui.jewelry}`, commercialMedia.ring],
+              ['cat', `05 / ${ui.jewelry}`, commercialMedia.cat],
             ].map(([key, number, media]) => {
               const item = t.commercial[key]
               return (
@@ -1040,7 +1034,7 @@ function App() {
                 draggable="false"
               >
                 <div className="project-slide__frame">
-                  <img src={project.cover} alt={`${project.title} final work`} decoding="async" />
+                  <img src={project.cover} alt={`${project.title} · ${ui.workImage}`} decoding="async" />
                   <div className="project__shade" />
                   <div className="project__top">
                     <span>{String(index + 2).padStart(2, '0')} / {projectCount}</span>
@@ -1076,18 +1070,18 @@ function App() {
               <strong>{`0${showcaseIndex + 1}`}</strong>
               <span>/ {projectCount}</span>
             </div>
-            <div className="project-scroll__dots" aria-label="Showcase slides">
+            <div className="project-scroll__dots" aria-label={ui.showcaseSlides}>
               <button
                 className={showcaseIndex === 0 ? 'active' : ''}
                 onClick={() => goToShowcaseSlide(0, true)}
-                aria-label={`Go to ${heroProject.title}`}
+                aria-label={`${ui.goTo} ${heroProject.title}`}
               ><i /></button>
               {showcaseProjects.map((project, index) => (
                 <button
                   key={project.id}
                   className={showcaseIndex === index + 1 ? 'active' : ''}
                   onClick={() => goToShowcaseSlide(index + 1, true)}
-                  aria-label={`Go to ${project.title}`}
+                  aria-label={`${ui.goTo} ${project.title}`}
                 ><i /></button>
               ))}
             </div>
@@ -1113,7 +1107,7 @@ function App() {
             <img
               className="commercial-intro__image"
               src="/assets/commercial/of-hunger-gray/EN3_c73a1336-fbdd-4dde-a571-0451af475a90.webp"
-              alt="Of Hunger Grey Zircon earphones worn by model"
+              alt={`Of Hunger · ${ui.grayZircon} · ${ui.wornEarphones}`}
               decoding="async"
             />
             <div className="commercial-intro__veil" />
@@ -1183,7 +1177,7 @@ function App() {
                 key={index}
                 className={commercialIndex === index ? 'active' : ''}
                 onClick={() => goToCommercialSlide(index)}
-                aria-label={`Go to commercial slide ${index + 1}`}
+                aria-label={`${ui.goTo} ${ui.commercialTitle} ${index + 1}`}
               ><i /></button>
             ))}
           </div>
@@ -1209,7 +1203,7 @@ function App() {
 
         <div className="profile-grid">
           <figure className="portrait">
-            <img src="/assets/profile-zhuangwei.png" alt="Portrait of Zhuangwei Liu" loading="lazy" decoding="async" />
+            <img src="/assets/profile-zhuangwei.png" alt={ui.portrait} loading="lazy" decoding="async" />
             <figcaption>{t.displayName}</figcaption>
           </figure>
           <div className="profile-narrative">
@@ -1260,7 +1254,7 @@ function App() {
         </div>
         <div className="profile-footer">
           <span>{t.copyright}</span>
-          <button onClick={() => jump('top')}>BACK TO TOP ↑</button>
+          <button onClick={() => jump('top')}>{ui.backToTop} ↑</button>
         </div>
       </section>
       </>
