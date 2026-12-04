@@ -148,7 +148,7 @@ export function buildExtraLocales(base) {
     eyebrow: '珠寶 · 時尚物件 · 當代藝術',
     heroTitle: ['物件', '成為', '身份'],
     heroSub: 'Zhuangwei Liu 以可穿戴物件為媒介，探觸欲望、身份，以及環繞身體悄然運作的社會秩序。',
-    scroll: '向下探索',
+    swipe: '左右滑動瀏覽',
     aboutLabel: '01 — 個人簡介',
     aboutTitle: '游走於珠寶的親密尺度與表演的公共場域之間。',
     aboutBody:
@@ -260,7 +260,7 @@ export function buildExtraLocales(base) {
     eyebrow: 'ジュエリー · ファッションアーティファクト · 現代美術',
     heroTitle: ['物体が', 'アイデンティティに', 'なる'],
     heroSub: 'Zhuangwei Liuは、身につける物体を通して、欲望、アイデンティティ、そして身体を取り巻く社会の仕組みを探究する。',
-    scroll: 'スクロールして見る',
+    swipe: '左右にスワイプ',
     aboutLabel: '01 — プロフィール',
     aboutTitle: 'ジュエリーの親密なスケールと、パフォーマンスの公共性のあいだで。',
     aboutBody:

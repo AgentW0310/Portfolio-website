@@ -2144,6 +2144,11 @@ figure { margin: 0; }
 .gameplay__cover img { aspect-ratio: 3 / 2; max-height: none; object-position: 66% center; }
 @media (max-width: 700px) {
   .hero--after-gameplay .hero__video { object-position: 76% center; }
+  .project-slide--forbidden-fruit .project-slide__frame img {
+    /* The apple sits 54.7% across the source; keep it on the screen's centerline. */
+    object-position: calc(54.7% - 4.7vw) center;
+    transform: scale(1.13);
+  }
 }
 
 /* One pill and line-icon language, from navigation to in-photo actions. */

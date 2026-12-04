@@ -74,7 +74,7 @@ const copy = {
     eyebrow: 'Jewelry · Fashion Artefacts · Contemporary Art',
     heroTitle: ['OBJECTS', 'BECOME', 'IDENTITY'],
     heroSub: 'Zhuangwei Liu creates wearable objects that examine desire, identity and the social systems surrounding the body.',
-    scroll: 'Scroll to discover',
+    swipe: 'Swipe to explore',
     aboutLabel: '01 — Profile',
     aboutTitle: 'Between the intimacy of jewelry and the scale of performance.',
     aboutBody:
@@ -243,7 +243,7 @@ const copy = {
     eyebrow: '珠宝 · 时尚物件 · 当代艺术',
     heroTitle: ['物件', '成为', '身份'],
     heroSub: '刘庄威以可穿戴物件为媒介，探触欲望、身份与身体周围悄然运作的社会秩序。',
-    scroll: '向下探索',
+    swipe: '左右滑动浏览',
     aboutLabel: '01 — 个人简介',
     aboutTitle: '游走于珠宝的亲密尺度与表演的公共场域之间。',
     aboutBody:
@@ -1024,7 +1024,7 @@ function App() {
                 </div>
               </div>
               <div className="hero__foot shell">
-                <span>{t.scroll}</span>
+                <span>{t.swipe}</span>
                 <span className="scroll-line" />
                 <span>ZHUANGWEI LIU / 2026</span>
               </div>
