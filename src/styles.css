@@ -553,11 +553,16 @@ figure { margin: 0; }
   font: 600 clamp(64px, 8vw, 140px)/.86 Manrope, sans-serif;
   letter-spacing: -.075em;
 }
+.case-heading { min-width: 0; container-type: inline-size; }
 .case-title-reveal {
   margin: 0;
   font: 600 clamp(64px, 8vw, 140px)/.86 Manrope, sans-serif;
   letter-spacing: -.075em;
 }
+.case-study__intro .case-title-reveal {
+  font-size: min(clamp(64px, 8vw, 140px), 17.5cqi);
+}
+.case-title-reveal .reveal-word { white-space: nowrap; }
 .case-study__intro .case-heading > p {
   margin: 24px 0 0;
   color: #8b9290;
@@ -1935,6 +1940,7 @@ figure { margin: 0; }
   .case-study__intro { margin-top: 50px; }
   .case-study__intro h3 { font-size: 17vw; }
   .case-study__intro h1 { font-size: 17vw; }
+  .case-study__intro .case-title-reveal { font-size: min(17vw, 17.5cqi); }
   .case-gallery { margin-top: 70px; }
   .case-gallery figure { grid-column: auto; }
   .case-study__text { margin-top: 65px; grid-template-columns: 1fr; gap: 28px; }

@@ -724,7 +724,7 @@ function App() {
                 <div className="case-heading">
                   <ScrollReveal
                     as="h1"
-                    lang={lang}
+                    lang="en"
                     baseRotation={1.5}
                     blurStrength={6}
                     containerClassName="case-title-reveal"
