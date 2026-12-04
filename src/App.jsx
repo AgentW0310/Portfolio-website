@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react'
 import LineWaves from './LineWaves'
 import ScrollReveal from './ScrollReveal'
+import useNativeCarousel from './useNativeCarousel'
+import { afterGameplay } from './afterGameplay'
 import { buildExtraLocales, detectInitialLanguage, languageOptions, localeUi } from './locales'
 
 const projectMedia = {
@@ -407,6 +409,60 @@ const copy = {
 
 Object.assign(copy, buildExtraLocales(copy.en))
 
+const gameplayLocale = { en: 'en', 'zh-CN': 'zh', 'zh-TW': 'zh-Hant', zh: 'zh', 'zh-Hant': 'zh-Hant', ja: 'ja' }
+for (const [lang, locale] of Object.entries(copy)) {
+  const { projectIntro, ...project } = afterGameplay[gameplayLocale[lang] || 'en']
+  locale.projects = [project, ...locale.projects].map((item, index) => ({ ...item, no: String(index + 1).padStart(2, '0') }))
+  locale.projectIntro = projectIntro
+}
+
+function GameplayExperience({ project }) {
+  const { title, intro, steps } = project.experience
+  function jumpToStep(event, number) {
+    const destination = document.getElementById(`gameplay-step-${number}`)
+    if (!destination) return
+    event.preventDefault()
+    destination.focus({ preventScroll: true })
+    destination.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
+  }
+  return (
+    <section className="gameplay" aria-labelledby="gameplay-experience-title">
+      <figure className="gameplay__cover">
+        <img src={project.cover} alt={project.mediaAlt[0]} loading="eager" decoding="async" />
+      </figure>
+      <header className="gameplay__guide">
+        <h2 id="gameplay-experience-title">{title}</h2>
+        <p>{intro}</p>
+        <ol>
+          {steps.map(({ name, verb }, i) => (
+            <li key={name}>
+              <a href={`#gameplay-step-${i+1}`} onClick={(event) => jumpToStep(event, i+1)}>
+                <span>0{i+1}</span><strong>{name}</strong><small>{verb}</small>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </header>
+      {steps.map(({ name, verb, note, photos }, i) => (
+        <section className={`gameplay-step gameplay-step--${name.toLowerCase()}`} id={`gameplay-step-${i+1}`} tabIndex={-1} aria-labelledby={`gameplay-heading-${i+1}`} key={name}>
+          <header className="gameplay-step__head">
+            <span className="gameplay-step__number">0{i+1} / 06</span>
+            <h3 id={`gameplay-heading-${i+1}`}>{name} <span>{verb}</span></h3>
+            <p>{note}</p>
+          </header>
+          <div className={`gameplay-step__images gameplay-step__images--${photos.length}`}>
+            {photos.map(({ src, alt }) => (
+              <figure key={src}>
+                <img src={src} alt={alt} loading="lazy" decoding="async" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      ))}
+    </section>
+  )
+}
+
 function Arrow() {
   return <span aria-hidden="true">↗</span>
 }
@@ -414,20 +470,9 @@ function Arrow() {
 function App() {
   const [lang, setLang] = useState(detectInitialLanguage)
   const [scrolled, setScrolled] = useState(false)
-  const [showcaseIndex, setShowcaseIndex] = useState(0)
-  const [showcasePosition, setShowcasePosition] = useState(0)
-  const [commercialIndex, setCommercialIndex] = useState(0)
-  const [commercialPosition, setCommercialPosition] = useState(0)
   const [activeCommercial, setActiveCommercial] = useState('hunger')
   const [route, setRoute] = useState(() => window.location.hash)
-  const [autoAnimating, setAutoAnimating] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const showcaseRef = useRef(null)
-  const autoPauseUntil = useRef(0)
-  const autoAnimationTimer = useRef(null)
-  const wheelSnapTimer = useRef(null)
-  const commercialWheelSnapTimer = useRef(null)
-  const dragState = useRef({ type: null, startX: 0, startPosition: 0, currentPosition: 0, moved: false })
   const t = copy[lang]
   const ui = localeUi[lang]
   const projectRoute = route.match(/^#\/project\/([^/]+)$/)
@@ -439,11 +484,11 @@ function App() {
   const activeProjectId = projectRoute?.[1]
   const activeProjectIndex = t.projects.findIndex((project) => project.id === activeProjectId)
   const activeProject = activeProjectIndex >= 0 ? t.projects[activeProjectIndex] : null
-  const heroProject = t.projects[0]
-  const showcaseProjects = t.projects.slice(1)
+  const heroProject = t.projects.find((project) => project.id === 'after-gameplay') || t.projects[0]
+  const showcaseProjects = t.projects.filter((project) => project.id !== heroProject.id)
+  const projectCount = String(t.projects.length).padStart(2, '0')
 
   useEffect(() => {
-    if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
     if (!window.location.hash) window.scrollTo(0, 0)
   }, [])
 
@@ -488,6 +533,8 @@ function App() {
   const jump = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
   const commercialKeys = ['dunhuang', 'cap', 'ring', 'cat']
   const commercialIndexKeys = ['hunger', 'dunhuang', 'cap', 'ring', 'cat']
+  const { index: showcaseIndex, goTo: goToShowcaseSlide, viewportProps: showcaseViewport } = useNativeCarousel(showcaseProjects.length)
+  const { index: commercialIndex, goTo: goToCommercialSlide, viewportProps: commercialViewport } = useNativeCarousel(commercialKeys.length)
 
   useEffect(() => {
     const onHashChange = () => {
@@ -521,30 +568,10 @@ function App() {
     return () => observer.disconnect()
   }, [isCommercial])
 
-  const pauseAutoplay = (duration = 10000) => {
-    autoPauseUntil.current = Date.now() + duration
-  }
-
-  const goToShowcaseSlide = (index, animate = false) => {
-    const nextIndex = Math.min(showcaseProjects.length, Math.max(0, index))
-    if (animate) {
-      clearTimeout(autoAnimationTimer.current)
-      setAutoAnimating(true)
-      autoAnimationTimer.current = setTimeout(() => setAutoAnimating(false), 1000)
-    }
-    setShowcaseIndex(nextIndex)
-    setShowcasePosition(nextIndex)
-  }
-
   const openHome = (target) => {
     if (!target) {
-      clearTimeout(autoAnimationTimer.current)
-      setAutoAnimating(false)
-      setShowcaseIndex(0)
-      setShowcasePosition(0)
-      setCommercialIndex(0)
-      setCommercialPosition(0)
-      autoPauseUntil.current = 0
+      goToShowcaseSlide(0, false)
+      goToCommercialSlide(0, false)
     }
     if (window.location.hash) history.pushState(null, '', window.location.pathname)
     setRoute('')
@@ -559,7 +586,7 @@ function App() {
   }
 
   const openProject = (projectId) => {
-    pauseAutoplay()
+
     window.location.hash = `/project/${projectId}`
   }
 
@@ -579,120 +606,6 @@ function App() {
   const runMobileNavigation = (action) => {
     setMobileMenuOpen(false)
     action()
-  }
-
-  useEffect(() => {
-    if (activeProject || isProjectIndex || isCommercialIndex || isCommercial) return
-    const onUserIntent = () => pauseAutoplay()
-    window.addEventListener('wheel', onUserIntent, { passive: true })
-    window.addEventListener('touchstart', onUserIntent, { passive: true })
-    window.addEventListener('pointerdown', onUserIntent, { passive: true })
-    const interval = setInterval(() => {
-      if (
-        Date.now() < autoPauseUntil.current ||
-        document.hidden ||
-        !showcaseRef.current ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      ) return
-      const rect = showcaseRef.current.getBoundingClientRect()
-      if (rect.bottom <= 0 || rect.top >= window.innerHeight) return
-      const nextIndex = (showcaseIndex + 1) % (showcaseProjects.length + 1)
-      goToShowcaseSlide(nextIndex, true)
-    }, 6000)
-    return () => {
-      clearInterval(interval)
-      clearTimeout(autoAnimationTimer.current)
-      window.removeEventListener('wheel', onUserIntent)
-      window.removeEventListener('touchstart', onUserIntent)
-      window.removeEventListener('pointerdown', onUserIntent)
-    }
-  }, [activeProject, isProjectIndex, isCommercialIndex, isCommercial, showcaseIndex, showcaseProjects.length])
-
-  const handleShowcaseWheel = (event) => {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || Math.abs(event.deltaX) < 1) return
-    event.preventDefault()
-    pauseAutoplay()
-    clearTimeout(autoAnimationTimer.current)
-    setAutoAnimating(false)
-    setShowcasePosition((current) => {
-      const next = current + event.deltaX / Math.max(700, window.innerWidth)
-      const lower = Math.max(0, showcaseIndex - 1)
-      const upper = Math.min(showcaseProjects.length, showcaseIndex + 1)
-      return Math.min(upper, Math.max(lower, next))
-    })
-    clearTimeout(wheelSnapTimer.current)
-    wheelSnapTimer.current = setTimeout(() => {
-      setShowcasePosition((current) => {
-        const target = Math.min(showcaseProjects.length, Math.max(0, Math.round(current)))
-        setShowcaseIndex(target)
-        setAutoAnimating(true)
-        clearTimeout(autoAnimationTimer.current)
-        autoAnimationTimer.current = setTimeout(() => setAutoAnimating(false), 700)
-        return target
-      })
-    }, 110)
-  }
-
-  const goToCommercialSlide = (index) => {
-    const target = Math.min(commercialKeys.length, Math.max(0, index))
-    setCommercialIndex(target)
-    setCommercialPosition(target)
-  }
-
-  const handleCommercialWheel = (event) => {
-    if (Math.abs(event.deltaX) <= Math.abs(event.deltaY) || Math.abs(event.deltaX) < 1) return
-    event.preventDefault()
-    setCommercialPosition((current) => {
-      const next = current + event.deltaX / Math.max(700, window.innerWidth)
-      return Math.min(
-        Math.min(commercialKeys.length, commercialIndex + 1),
-        Math.max(Math.max(0, commercialIndex - 1), next),
-      )
-    })
-    clearTimeout(commercialWheelSnapTimer.current)
-    commercialWheelSnapTimer.current = setTimeout(() => {
-      setCommercialPosition((current) => {
-        const target = Math.min(commercialKeys.length, Math.max(0, Math.round(current)))
-        setCommercialIndex(target)
-        return target
-      })
-    }, 110)
-  }
-
-  const startDrag = (type, event) => {
-    if (event.pointerType === 'mouse' && event.button !== 0) return
-    if (event.target.closest('button')) return
-    pauseAutoplay()
-    dragState.current = {
-      type,
-      startX: event.clientX,
-      startPosition: type === 'projects' ? showcasePosition : commercialPosition,
-      currentPosition: type === 'projects' ? showcasePosition : commercialPosition,
-      moved: false,
-    }
-  }
-
-  const moveDrag = (type, event) => {
-    if (dragState.current.type !== type) return
-    const delta = (dragState.current.startX - event.clientX) / window.innerWidth
-    if (Math.abs(delta) > .015) dragState.current.moved = true
-    const max = type === 'projects' ? showcaseProjects.length : commercialKeys.length
-    const position = Math.min(max, Math.max(0, dragState.current.startPosition + delta))
-    dragState.current.currentPosition = position
-    if (type === 'projects') {
-      clearTimeout(autoAnimationTimer.current)
-      setAutoAnimating(false)
-      setShowcasePosition(position)
-    } else setCommercialPosition(position)
-  }
-
-  const endDrag = (type) => {
-    if (dragState.current.type !== type) return
-    const position = dragState.current.currentPosition
-    if (type === 'projects') goToShowcaseSlide(Math.round(position), true)
-    else goToCommercialSlide(Math.round(position))
-    dragState.current.type = null
-    window.setTimeout(() => { dragState.current.moved = false }, 0)
   }
 
   const previousProject = activeProject ? t.projects[(activeProjectIndex - 1 + t.projects.length) % t.projects.length] : null
@@ -794,7 +707,7 @@ function App() {
             <div className="case-study shell">
               <button className="back-link" onClick={openProjectIndex}>← {ui.backProjects}</button>
               <div className="case-study__meta">
-                <span>{activeProject.no} / 04</span>
+                <span>{activeProject.no} / {projectCount}</span>
                 <span>{activeProject.type}</span>
                 <span>{activeProject.year}</span>
               </div>
@@ -848,19 +761,22 @@ function App() {
                   </div>
                 </section>
               )}
-              <div className={`case-gallery ${activeProject.id === 'flow' ? 'case-gallery--flow' : ''}`}>
-                {activeProject.media.map((image, index) => (
-                  <figure className={`gallery-item gallery-item--${galleryLayout(activeProject.id, index)}`} key={image}>
-                    <img
-                      src={image}
-                      alt={`${activeProject.title} final photography ${index + 1}`}
-                      loading={index < 2 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      decoding="async"
-                    />
-                  </figure>
-                ))}
-              </div>
+              {activeProject.experience ? <GameplayExperience project={activeProject} /> : (
+                <div className={`case-gallery ${activeProject.id === 'flow' ? 'case-gallery--flow' : ''}`}>
+                  {activeProject.media.map((image, index) => (
+                    <figure className={`gallery-item gallery-item--${galleryLayout(activeProject.id, index)}`} key={image}>
+                      <img
+                        src={image}
+                        alt={activeProject.mediaAlt?.[index] || `${activeProject.title} final photography ${index + 1}`}
+                        loading={index < 2 ? 'eager' : 'lazy'}
+                        fetchPriority={index === 0 ? 'high' : 'auto'}
+                        decoding="async"
+                      />
+                    </figure>
+                  ))}
+                </div>
+              )}
+              {activeProject.photoCredit && <p className="case-study__credit">{activeProject.photoCredit}</p>}
             </div>
             <nav className="project-detail__next shell" aria-label="Project navigation">
               <button onClick={() => openProject(previousProject.id)}>
@@ -884,23 +800,21 @@ function App() {
             <button className="back-link" onClick={() => openHome()}>← {ui.backHome}</button>
             <div className="section-label">{t.projectsLabel}</div>
             <div className="project-index__heading">
-              <ScrollReveal as="h1" lang={lang} baseRotation={1.4} blurStrength={5}>
-                {t.projectsTitle}
-              </ScrollReveal>
+              <h1>{t.nav[1]}</h1>
               <p>{t.projectIntro}</p>
             </div>
 
             <div className="project-index__grid">
-              {t.projects.map((project) => (
+              {t.projects.map((project, index) => (
                 <a
                   className={`project-index__card project-index__card--${project.id}`}
                   href={`#/project/${project.id}`}
                   key={project.id}
                 >
                   <figure>
-                    <img src={project.indexCover || project.cover} alt={`${project.title} final work`} decoding="async" />
+                    <img src={project.indexCover || project.cover} alt={project.mediaAlt?.[0] || `${project.title} final work`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                     <span className="project-index__shade" />
-                    <span className="project-index__number">{project.no} / 04</span>
+                    <span className="project-index__number">{project.no} / {projectCount}</span>
                     <span className="project-index__view">{t.view}<Arrow /></span>
                   </figure>
                   <div className="project-index__meta">
@@ -925,9 +839,7 @@ function App() {
             <button className="back-link" onClick={() => openHome()}>← {ui.backHome}</button>
             <div className="section-label">{t.commercialLabel}</div>
             <div className="project-index__heading">
-              <ScrollReveal as="h1" lang={lang} baseRotation={1.4} blurStrength={5}>
-                {t.commercialTitle.join(lang === 'en' ? ' ' : '')}
-              </ScrollReveal>
+              <h1>{ui.commercialTitle}</h1>
               <p>{t.commercialIntro}</p>
             </div>
 
@@ -944,7 +856,7 @@ function App() {
                     key={key}
                   >
                     <figure>
-                      <img src={cover} alt={item.title} decoding="async" />
+                      <img src={cover} alt={item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                       <span className="project-index__shade" />
                       <span className="project-index__number">0{index + 1} / 05</span>
                       <span className="project-index__view">{ui.viewCommercial}<Arrow /></span>
@@ -1082,56 +994,41 @@ function App() {
       <section
         className="showcase-scroll"
         id="top"
-        ref={showcaseRef}
-        onWheel={handleShowcaseWheel}
-        onClick={(event) => {
-          if (event.target.closest('button')) return
-          event.preventDefault()
-          if (dragState.current.moved) return
-          pauseAutoplay()
-          const project = showcaseIndex === 0 ? heroProject : showcaseProjects[showcaseIndex - 1]
-          if (project) window.location.hash = `/project/${project.id}`
-        }}
-        onPointerDown={(event) => startDrag('projects', event)}
-        onPointerMove={(event) => moveDrag('projects', event)}
-        onPointerUp={() => endDrag('projects')}
-        onPointerCancel={() => endDrag('projects')}
       >
         <div className="showcase-scroll__sticky">
-          <div
-            className={`showcase-track ${autoAnimating ? 'is-animating' : ''}`}
-            style={{
-              width: `${(showcaseProjects.length + 1) * 100}vw`,
-              transform: `translate3d(-${showcasePosition * 100}vw, 0, 0)`,
-            }}
-          >
-            <a
-              className="hero showcase-panel"
-              href={`#/project/${heroProject.id}`}
-              aria-label={`${t.view}: ${heroProject.title}`}
-              draggable="false"
-            >
-              <video className="hero__video" autoPlay muted loop playsInline poster="/assets/hero-still.jpg">
-                <source src="/assets/hero-film.mp4" type="video/mp4" />
-              </video>
+          <div className="showcase-track carousel-viewport" {...showcaseViewport}>
+            <div className={`hero hero--${heroProject.id} showcase-panel`} inert={showcaseIndex !== 0}>
+              <a className="hero__hit" href={`#/project/${heroProject.id}`} aria-hidden="true" tabIndex={-1} draggable="false" />
+              <img
+                className="hero__video"
+                src={heroProject.cover}
+                alt={heroProject.mediaAlt?.[0] || heroProject.title}
+                fetchPriority="high"
+                decoding="async"
+              />
               <div className="hero__motion" />
               <div className="hero__veil" />
               <div className="hero__content shell">
                 <p className="kicker">{heroProject.type} · {heroProject.year}</p>
                 <h1>{heroProject.title}</h1>
                 <p className="hero__project-subtitle">{heroProject.subtitle}</p>
+                <div className="hero__actions">
+                  <a className="hero__action hero__action--primary" href={`#/project/${heroProject.id}`} draggable="false">{ui.viewProject}<Arrow /></a>
+                  <a className="hero__action" href="#/projects" draggable="false">{ui.browseWorks}<Arrow /></a>
+                </div>
               </div>
               <div className="hero__foot shell">
                 <span>{t.scroll}</span>
                 <span className="scroll-line" />
                 <span>ZHUANGWEI LIU / 2026</span>
               </div>
-            </a>
+            </div>
 
-            {showcaseProjects.map((project) => (
+            {showcaseProjects.map((project, index) => (
               <a
                 className={`project-slide project-slide--${project.id} showcase-panel`}
-                key={project.no}
+                key={project.id}
+                inert={showcaseIndex !== index + 1}
                 href={`#/project/${project.id}`}
                 aria-label={`${t.view}: ${project.title}`}
                 draggable="false"
@@ -1140,7 +1037,7 @@ function App() {
                   <img src={project.cover} alt={`${project.title} final work`} decoding="async" />
                   <div className="project__shade" />
                   <div className="project__top">
-                    <span>{project.no} / 04</span>
+                    <span>{String(index + 2).padStart(2, '0')} / {projectCount}</span>
                     <span>{project.type} · {project.year}</span>
                   </div>
                   <div className="project__bottom">
@@ -1157,13 +1054,13 @@ function App() {
 
           <button
             className="showcase-arrow showcase-arrow--left"
-            onClick={() => { pauseAutoplay(); goToShowcaseSlide(showcaseIndex - 1, true) }}
+            onClick={() => goToShowcaseSlide(showcaseIndex - 1, true)}
             disabled={showcaseIndex === 0}
             aria-label={ui.previousSlide}
           ><span className="showcase-arrow__chevron" /></button>
           <button
             className="showcase-arrow showcase-arrow--right"
-            onClick={() => { pauseAutoplay(); goToShowcaseSlide(showcaseIndex + 1, true) }}
+            onClick={() => goToShowcaseSlide(showcaseIndex + 1, true)}
             disabled={showcaseIndex === showcaseProjects.length}
             aria-label={ui.nextSlide}
           ><span className="showcase-arrow__chevron" /></button>
@@ -1171,19 +1068,19 @@ function App() {
           <div className="project-scroll__ui shell">
             <div className="project-scroll__count">
               <strong>{`0${showcaseIndex + 1}`}</strong>
-              <span>/ 04</span>
+              <span>/ {projectCount}</span>
             </div>
             <div className="project-scroll__dots" aria-label="Showcase slides">
               <button
                 className={showcaseIndex === 0 ? 'active' : ''}
-                onClick={() => { pauseAutoplay(); goToShowcaseSlide(0, true) }}
+                onClick={() => goToShowcaseSlide(0, true)}
                 aria-label={`Go to ${heroProject.title}`}
               ><i /></button>
               {showcaseProjects.map((project, index) => (
                 <button
                   key={project.id}
                   className={showcaseIndex === index + 1 ? 'active' : ''}
-                  onClick={() => { pauseAutoplay(); goToShowcaseSlide(index + 1, true) }}
+                  onClick={() => goToShowcaseSlide(index + 1, true)}
                   aria-label={`Go to ${project.title}`}
                 ><i /></button>
               ))}
@@ -1198,25 +1095,11 @@ function App() {
       <section
         className="commercial-showcase"
         id="commercial-showcase"
-        onWheel={handleCommercialWheel}
-        onClick={(event) => {
-          if (event.target.closest('button')) return
-          event.preventDefault()
-          if (dragState.current.moved) return
-          const key = commercialIndex === 0 ? 'hunger' : commercialKeys[commercialIndex - 1]
-          window.location.hash = `/commercial/${key}`
-        }}
-        onPointerDown={(event) => startDrag('commercial', event)}
-        onPointerMove={(event) => moveDrag('commercial', event)}
-        onPointerUp={() => endDrag('commercial')}
-        onPointerCancel={() => endDrag('commercial')}
       >
-        <div
-          className="commercial-showcase__track"
-          style={{ transform: `translate3d(-${commercialPosition * 100}vw, 0, 0)` }}
-        >
+        <div className="commercial-showcase__track carousel-viewport" {...commercialViewport}>
           <a
             className="commercial-intro showcase-panel"
+            inert={commercialIndex !== 0}
             href="#/commercial/hunger"
             aria-label={`${ui.viewProject}: ${t.commercial.hunger.title}`}
             draggable="false"
@@ -1248,6 +1131,7 @@ function App() {
             return (
               <a
                 className={`commercial-slide commercial-slide--${key} showcase-panel`}
+                inert={commercialIndex !== index + 1}
                 key={key}
                 href={`#/commercial/${key}`}
                 draggable="false"
