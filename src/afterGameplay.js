@@ -7,10 +7,7 @@ export const afterGameplay = {
     "type": "Tactile Objects",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "The game has ended, but its rhythm lingers. AFTER GAMEPLAY reimagines familiar game equipment as six objects for touch, movement and a pause. Rather than asking players to leave that world behind, it gives them a way to return their attention to the body.",
-    "details": [
-      "Beech, dark leather and brass connect the six pieces. Sheaths, handles and straps change how each object is carried, held or taken out. The sequence is an invitation, not another set of rules: each gesture can be skipped, repeated or stopped."
-    ],
+    "statement": "A match can end before I stop thinking like a player. AFTER GAMEPLAY is a collection of six handheld and wearable objects for that moment. It keeps the forms I recognise from games, but changes what they ask me to do: instead of making something happen on screen, I can notice what is happening in my hands and on my skin.",
     "focus": "Gaming · Touch · Attention",
     "media": [
       "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -155,6 +152,23 @@ export const afterGameplay = {
           ]
         }
       ]
+    },
+    "narrative": {
+      "heading": "About the project",
+      "sections": [
+        {
+          "heading": "The game ends. The next move is still in my head.",
+          "body": "After a long session, I sometimes catch myself replaying a decision or working out the next move, even when my hands are already off the controls. It can carry into small pauses in the day. I wanted to design for that transition, not against gaming. Playing is already a bodily experience: fingers learn sequences and hands keep a rhythm. What changes after play is where that attention goes."
+        },
+        {
+          "heading": "Keep the shape. Change the gesture.",
+          "body": "Game equipment is familiar for more than how it looks. I know the anticipation of taking something out of its case or reaching for a potion. I kept those recognisable forms and gave them different uses: a potion bottle becomes a roll-on, and a blade-shaped silhouette gives way to rounded rollers. Beech, dark leather and brass make the objects feel like a set; the handles, straps and cases make taking them out and holding them part of the experience."
+        },
+        {
+          "heading": "A pause with nothing to win.",
+          "body": "The six objects suggest a progression: press a counter, tap a palm, roll across the skin, watch sand fall, feel a feather, and draw a roll-on across the forearm. I can start with a gesture as familiar as a click and end up noticing pressure, pace or contact. The counter has no target, and the sand does not have to run out. I can skip a gesture, stay with one, or stop. The aim is to make room for a pause without turning it into one more thing to get right."
+        }
+      ]
     }
   },
   "zh": {
@@ -165,10 +179,7 @@ export const afterGameplay = {
     "type": "触感物件",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "游戏关掉了，节奏却还留在身上。我把熟悉的游戏装备做成六件可以握住、触碰和试用的物件。不必告别游戏，只是把注意力从屏幕拉回手上。",
-    "details": [
-      "六件作品都用了榉木、深色皮革和黄铜。皮鞘、把手和背带保留了游戏装备的携带方式，也引出了取出、握住和使用的动作。"
-    ],
+    "statement": "一局已经结束，脑子却还在想下一步。AFTER GAMEPLAY 是为这个时刻做的六件能拿在手里或戴在身上的物件。我保留了游戏装备熟悉的样子，却换掉了它们原本要完成的事：不用再让屏幕上发生什么，只要留意手里和皮肤上的感受。",
     "focus": "游戏 · 触感 · 注意力",
     "media": [
       "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -313,6 +324,23 @@ export const afterGameplay = {
           ]
         }
       ]
+    },
+    "narrative": {
+      "heading": "关于这个项目",
+      "sections": [
+        {
+          "heading": "游戏结束了，脑子还在想下一步",
+          "body": "有时我打完一局，手已经离开按键，脑子还在复盘刚才的判断，或者盘算下一步。连日常那些短暂的空档，也会被这种思路占住。我想做的是让注意力有个过渡，而不是劝自己少玩游戏。游戏本来就离不开身体：手指会记住一串操作，双手也有自己的节奏。我想改变的不是玩家身份，而是这份注意力的去向。"
+        },
+        {
+          "heading": "保留装备的样子，换一种用法",
+          "body": "我熟悉的不只是游戏装备的外形，还有从皮套里取出装备、伸手去拿一瓶药水时的期待。所以我保留了这些线索，但改变了物件的用途：药水瓶不再用来喝，而是用滚珠贴近皮肤；原本让人想到刀刃的轮廓，也换成了圆润的木滚轮。榉木、深色皮革和黄铜把六件作品串在一起，握柄、背带和皮套则让携带、取出和握住的过程也成为体验的一部分。"
+        },
+        {
+          "heading": "停一下，不用拿分",
+          "body": "六件物件连起来，是一段可以随时停下的体验：按动计数器、轻敲掌心、让木滚轮滑过皮肤、看沙落下、用羽毛轻触，最后让滚珠划过前臂。从熟悉的一次点击开始，慢慢留意轻重、快慢和接触的感觉。计数器没有目标分数，沙漏也不用等它流完。可以跳过、重复，或者做一个动作就停。我想留出的是一小段不用完成任何任务的时间。"
+        }
+      ]
     }
   },
   "zh-Hant": {
@@ -323,10 +351,7 @@ export const afterGameplay = {
     "type": "觸感物件",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "遊戲關掉了，節奏卻還留在身上。我把熟悉的遊戲裝備做成六件能拿在手裡、觸碰和試用的物件。不必告別遊戲，只是把注意力從螢幕拉回手上。",
-    "details": [
-      "六件作品都使用櫸木、深色皮革和黃銅。皮鞘、握柄和背帶保留了遊戲裝備的攜帶方式，也帶出取出、握住和使用的動作。"
-    ],
+    "statement": "一局打完了，腦中卻還在想下一步。AFTER GAMEPLAY 是為這個時刻設計的六件可手持或隨身佩戴的物件。我保留遊戲裝備熟悉的樣子，卻換了它們的用途：不必再讓畫面上發生什麼，而是留意手上與皮膚感受到的變化。",
     "focus": "遊戲 · 觸感 · 注意力",
     "media": [
       "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -471,6 +496,23 @@ export const afterGameplay = {
           ]
         }
       ]
+    },
+    "narrative": {
+      "heading": "關於這件作品",
+      "sections": [
+        {
+          "heading": "遊戲結束了，腦中還在想下一步",
+          "body": "有時打完一局，手已經離開按鍵，我卻還在回想剛才的判斷，或盤算下一步。就連日常的一點空檔，也可能被這種思緒佔據。我想設計的是一個過渡，而不是勸自己少玩遊戲。玩遊戲本來就是身體參與的經驗：手指會記住一連串操作，雙手也有自己的節奏。我想改變的不是玩家身分，而是注意力落在哪裡。"
+        },
+        {
+          "heading": "留下裝備的外型，換一種用法",
+          "body": "我熟悉的不只裝備的外型，也包括從皮套取出裝備、伸手拿起一瓶藥水時的期待。我把這些線索留下，卻改變物件的用途：藥水瓶不是拿來喝的，而是讓滾珠沿著皮膚滑動；原先讓人聯想到刀刃的輪廓，也換成了圓潤的木滾輪。櫸木、深色皮革和黃銅讓六件作品看起來像一套裝備。握柄、背帶和皮套則讓攜帶、取出和握住都成了體驗的一部分。"
+        },
+        {
+          "heading": "停一下，不用得分",
+          "body": "六件物件帶出一連串可以隨時停下的動作：按計數器、輕敲掌心、讓木滾輪滑過皮膚、看沙落下、用羽毛輕觸，最後讓滾珠滑過前臂。從熟悉的按鍵動作開始，逐漸留意力道、節奏和觸感。計數器沒有目標分數，沙漏也不必等到沙流完。可以跳過、重複，或只做一個動作就停下。我想留出的是一小段不必完成任務的時間。"
+        }
+      ]
     }
   },
   "ja": {
@@ -481,10 +523,7 @@ export const afterGameplay = {
     "type": "手で触れるオブジェ",
     "year": "2026",
     "cover": "/assets/projects/after-gameplay/interval-watch.jpg",
-    "statement": "ゲームを終えても、そのリズムは身体に残っている。見慣れたゲームの装備を、握る、触れる、動かすための６つの道具に仕立てた。遊びを手放す必要はない。画面から手元へ、少しだけ意識を戻してみる。",
-    "details": [
-      "ブナ材、濃い色の革、真鍮を６点に共通して使った。鞘や持ち手、ストラップは、装備を持ち歩く姿を残しながら、取り出す、握る、動かすという一連の動作につながっている。"
-    ],
+    "statement": "ゲームは終わったのに、頭の中ではまだ次の一手を考えている。AFTER GAMEPLAY は、その時間のためにつくった、手に持ったり身に着けたりできる６つの道具。ゲームで見慣れた装備の形を残しながら、画面の中を動かす手を、手ざわりや肌の感覚に気づく手へと切り替えていく。",
     "focus": "ゲーム · 触覚 · 注意",
     "media": [
       "/assets/projects/after-gameplay/interval-watch.jpg",
@@ -627,6 +666,23 @@ export const afterGameplay = {
               "alt": "ロールオン容器で前腕にマッサージオイルを塗る"
             }
           ]
+        }
+      ]
+    },
+    "narrative": {
+      "heading": "この作品について",
+      "sections": [
+        {
+          "heading": "ゲームを終えても、次の一手を考えている",
+          "body": "対戦が終わり、指をボタンから離したあとも、さっきの判断を振り返ったり、次の動きを考えたりすることがある。日常のちょっとした空き時間まで、その思考が続くこともある。つくりたかったのは、ゲームから離れるための道具ではなく、プレイを終えたあとに気持ちを切り替えるきっかけだ。操作の順番を覚える指も、リズムを刻む手も、もともとプレイの一部。変えたいのはプレイヤーであることではなく、意識の向かう先だ。"
+        },
+        {
+          "heading": "装備のかたちは残し、動作を変える",
+          "body": "親しみがあるのは装備の見た目だけではない。鞘から道具を取り出すときや、回復薬に手を伸ばすときの期待も覚えている。その感覚を残しながら、飲むための瓶は肌に転がすロールオンに、刃を思わせる輪郭は丸みのある木のローラーに置き換えた。ブナ材、濃い色の革、真鍮を共通して使い、持ち手やストラップ、ケースには、持ち歩く、取り出す、握るといった動作を組み込んだ。"
+        },
+        {
+          "heading": "得点のいらないひと休み",
+          "body": "カウンターを押す。手のひらを軽くたたく。木のローラーを肌の上で転がす。落ちる砂を眺め、羽根で肌に触れ、最後にロールオンを前腕に滑らせる。慣れたクリックから始めて、力の加減や動きの速さ、肌に触れる感覚へと少しずつ意識を向ける。目標スコアはなく、砂が落ちきるまで待つ必要もない。飛ばしても、繰り返しても、途中でやめてもいい。何かを達成しなくていい時間をつくることが、この作品の目的だ。"
         }
       ]
     }

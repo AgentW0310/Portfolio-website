@@ -2020,6 +2020,18 @@ figure { margin: 0; }
 .gameplay figure { margin: 0; }
 .gameplay__cover { width: 100%; background: #dce2e8; }
 .gameplay__cover img { width: 100%; display: block; max-height: 67vh; object-fit: cover; object-position: center 54%; }
+/* Keep the longer project story readable without changing the image sequence. */
+.case-study__intro .gameplay-lead { color: #cbd0cd; text-wrap: pretty; }
+.gameplay-narrative { width: min(100%, 70rem); margin: clamp(3rem,8vw,6.75rem) 0 clamp(3rem,8vw,6.75rem) auto; }
+.gameplay-narrative > h2 { margin: 0 0 1.3rem; font-size: clamp(1.5rem,3.2vw,2.9rem); letter-spacing: -.035em; line-height: 1.12; }
+.gameplay-narrative__row { display: grid; grid-template-columns: minmax(0,.85fr) minmax(0,1.65fr); gap: clamp(1.25rem,4vw,4rem); border-top: 1px solid var(--gameplay-line); padding: clamp(1.25rem,3.2vw,2.25rem) 0; }
+.gameplay-narrative__row:last-child { border-bottom: 1px solid var(--gameplay-line); }
+.gameplay-narrative__row h3 { font-size: clamp(1.05rem,1.65vw,1.4rem); line-height: 1.35; margin: 0; text-wrap: balance; }
+.gameplay-narrative__row p { max-width: 68ch; color: #c3c8c6; font-size: clamp(.92rem,1.05vw,1.08rem); line-height: 1.85; margin: 0; text-wrap: pretty; }
+.cjk .gameplay-narrative__row p { max-width: 40em; line-height: 1.95; line-break: strict; }
+@media (max-width: 680px) {
+  .gameplay-narrative__row { grid-template-columns: 1fr; gap: .6rem; }
+}
 .gameplay__guide { margin: clamp(2.5rem,6vw,6rem) 0; }
 .gameplay__guide h2 { font-size: clamp(1.9rem,4.4vw,4.3rem); line-height: 1; letter-spacing: -.04em; margin: 0 0 .75rem; }
 .gameplay__guide p, .gameplay-step__head p { color: var(--gameplay-muted); font-size: clamp(.9rem,1.08vw,1.05rem); line-height: 1.65; }

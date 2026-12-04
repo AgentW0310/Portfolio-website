@@ -424,6 +424,15 @@ function GameplayExperience({ project }) {
       <figure className="gameplay__cover">
         <img src={project.cover} alt={project.mediaAlt[0]} loading="eager" decoding="async" />
       </figure>
+      <section className="gameplay-narrative" aria-labelledby="gameplay-narrative-title">
+        <h2 id="gameplay-narrative-title">{project.narrative.heading}</h2>
+        {project.narrative.sections.map(({ heading, body }, index) => (
+          <div className="gameplay-narrative__row" key={index}>
+            <h3>{heading}</h3>
+            <p>{body}</p>
+          </div>
+        ))}
+      </section>
       <header className="gameplay__guide">
         <h2 id="gameplay-experience-title">{title}</h2>
         <p>{intro}</p>
@@ -725,23 +734,29 @@ function App() {
                   <p>{activeProject.subtitle}</p>
                 </div>
                 <div>
-                  <ScrollReveal
-                    as="p"
-                    lang={lang}
-                    baseOpacity={0.18}
-                    baseRotation={0.8}
-                    blurStrength={3}
-                    containerClassName="case-copy-reveal"
-                    wordAnimationEnd="bottom 72%"
-                  >
-                    {activeProject.statement}
-                  </ScrollReveal>
+                  {activeProject.narrative ? (
+                    <p className="gameplay-lead">{activeProject.statement}</p>
+                  ) : (
+                    <ScrollReveal
+                      as="p"
+                      lang={lang}
+                      baseOpacity={0.18}
+                      baseRotation={0.8}
+                      blurStrength={3}
+                      containerClassName="case-copy-reveal"
+                      wordAnimationEnd="bottom 72%"
+                    >
+                      {activeProject.statement}
+                    </ScrollReveal>
+                  )}
                   <span>{activeProject.focus}</span>
                 </div>
               </div>
-              <div className="case-study__text">
-                {activeProject.details?.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              </div>
+              {activeProject.details?.length > 0 && (
+                <div className="case-study__text">
+                  {activeProject.details.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+                </div>
+              )}
               {activeProject.videoId && (
                 <section className="case-video" aria-label={`${activeProject.title} · ${ui.gameDocumentation}`}>
                   <div className="case-video__head">
