@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
+import ProjectImage from './ProjectImage'
 import LineWaves from './LineWaves'
 import ScrollReveal from './ScrollReveal'
 import useNativeCarousel from './useNativeCarousel'
@@ -422,7 +423,7 @@ function GameplayExperience({ project }) {
   return (
     <section className="gameplay" aria-labelledby="gameplay-experience-title">
       <figure className="gameplay__cover">
-        <img src={project.cover} alt={project.mediaAlt[0]} loading="eager" decoding="async" />
+        <ProjectImage src={project.cover} alt={project.mediaAlt[0]} loading="eager" decoding="async" />
       </figure>
       <section className="gameplay-narrative" aria-labelledby="gameplay-narrative-title">
         <h2 id="gameplay-narrative-title">{project.narrative.heading}</h2>
@@ -456,7 +457,7 @@ function GameplayExperience({ project }) {
           <div className={`gameplay-step__images gameplay-step__images--${photos.length}`}>
             {photos.map(({ src, alt }) => (
               <figure key={src}>
-                <img src={src} alt={alt} loading="lazy" decoding="async" />
+                <ProjectImage src={src} alt={alt} loading="lazy" decoding="async" />
               </figure>
             ))}
           </div>
@@ -780,7 +781,7 @@ function App() {
                 <div className={`case-gallery ${activeProject.id === 'flow' ? 'case-gallery--flow' : ''}`}>
                   {activeProject.media.map((image, index) => (
                     <figure className={`gallery-item gallery-item--${galleryLayout(activeProject.id, index)}`} key={image}>
-                      <img
+                      <ProjectImage
                         src={image}
                         alt={activeProject.mediaAlt?.[index] || `${activeProject.title} · ${ui.galleryImage} ${index + 1}`}
                         loading={index < 2 ? 'eager' : 'lazy'}
@@ -827,7 +828,7 @@ function App() {
                   key={project.id}
                 >
                   <figure>
-                    <img src={project.indexCover || project.cover} alt={project.mediaAlt?.[0] || `${project.title} · ${ui.workImage}`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                    <ProjectImage src={project.indexCover || project.cover} alt={project.mediaAlt?.[0] || `${project.title} · ${ui.workImage}`} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                     <span className="project-index__shade" />
                     <span className="project-index__number">{project.no} / {projectCount}</span>
                     <span className="project-index__view">{t.view}<Arrow /></span>
@@ -871,7 +872,7 @@ function App() {
                     key={key}
                   >
                     <figure>
-                      <img src={cover} alt={item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
+                      <ProjectImage src={cover} alt={item.title} loading={index < 2 ? "eager" : "lazy"} decoding="async" />
                       <span className="project-index__shade" />
                       <span className="project-index__number">0{index + 1} / 05</span>
                       <span className="project-index__view">{ui.viewCommercial}<Arrow /></span>
@@ -936,15 +937,15 @@ function App() {
               </div>
               <div className="hunger-editorial">
                 <div className="hunger-editorial__heroes">
-                  <figure><img src={commercialMedia.hunger[1]} alt={`Of Hunger · ${ui.grayZircon} · ${ui.campaign}`} loading="lazy" /></figure>
-                  <figure><img src={commercialMedia.hunger[6]} alt={`Of Hunger · ${ui.tigersEye} · ${ui.campaign}`} loading="lazy" /></figure>
+                  <figure><ProjectImage src={commercialMedia.hunger[1]} alt={`Of Hunger · ${ui.grayZircon} · ${ui.campaign}`} loading="lazy" /></figure>
+                  <figure><ProjectImage src={commercialMedia.hunger[6]} alt={`Of Hunger · ${ui.tigersEye} · ${ui.campaign}`} loading="lazy" /></figure>
                 </div>
                 <div className="hunger-editorial__pairs">
                   {[[0, 5], [2, 7], [3, 8], [4, 9]].map((pair, index) => (
                     <div className="hunger-editorial__pair" key={pair.join('-')}>
                       <span>0{index + 1} / {ui.grayZircon} / {ui.tigersEye}</span>
-                      <figure><img src={commercialMedia.hunger[pair[0]]} alt={`${ui.grayZircon} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
-                      <figure><img src={commercialMedia.hunger[pair[1]]} alt={`${ui.tigersEye} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
+                      <figure><ProjectImage src={commercialMedia.hunger[pair[0]]} alt={`${ui.grayZircon} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
+                      <figure><ProjectImage src={commercialMedia.hunger[pair[1]]} alt={`${ui.tigersEye} · ${ui.comparison} ${index + 1}`} loading="lazy" /></figure>
                     </div>
                   ))}
                 </div>
@@ -963,7 +964,7 @@ function App() {
               <div className="commercial-gallery commercial-gallery--dunhuang">
                 {commercialMedia.dunhuang.map((image, index) => (
                   <figure key={image} className={index === 0 || index === 5 ? 'commercial-gallery__wide' : ''}>
-                    <img src={image} alt={`${t.commercial.dunhuang.title} ${index + 1}`} loading="lazy" />
+                    <ProjectImage src={image} alt={`${t.commercial.dunhuang.title} ${index + 1}`} loading="lazy" />
                   </figure>
                 ))}
               </div>
@@ -988,7 +989,7 @@ function App() {
                   <div className={`commercial-gallery commercial-gallery--${key}`}>
                     {media.map((image, index) => (
                       <figure key={image}>
-                        <img src={image} alt={`${item.title} ${index + 1}`} loading="lazy" />
+                        <ProjectImage src={image} alt={`${item.title} ${index + 1}`} loading="lazy" />
                       </figure>
                     ))}
                   </div>
@@ -1014,7 +1015,7 @@ function App() {
           <div className="showcase-track carousel-viewport" {...showcaseViewport}>
             <div className={`hero hero--${heroProject.id} showcase-panel`} inert={showcaseIndex !== 0}>
               <a className="hero__hit" href={`#/project/${heroProject.id}`} aria-hidden="true" tabIndex={-1} draggable="false" />
-              <img
+              <ProjectImage
                 className="hero__video"
                 src={heroProject.cover}
                 alt={heroProject.mediaAlt?.[0] || heroProject.title}
@@ -1049,7 +1050,7 @@ function App() {
                 draggable="false"
               >
                 <div className="project-slide__frame">
-                  <img src={project.cover} alt={`${project.title} · ${ui.workImage}`} decoding="async" />
+                  <ProjectImage src={project.cover} alt={`${project.title} · ${ui.workImage}`} loading={index === 0 ? "eager" : "lazy"} fetchPriority="low" decoding="async" />
                   <div className="project__shade" />
                   <div className="project__top">
                     <span>{String(index + 2).padStart(2, '0')} / {projectCount}</span>
@@ -1119,10 +1120,12 @@ function App() {
             aria-label={`${ui.viewProject}: ${t.commercial.hunger.title}`}
             draggable="false"
           >
-            <img
+            <ProjectImage
               className="commercial-intro__image"
               src="/assets/commercial/of-hunger-gray/EN3_c73a1336-fbdd-4dde-a571-0451af475a90.webp"
               alt={`Of Hunger · ${ui.grayZircon} · ${ui.wornEarphones}`}
+              loading="lazy"
+              fetchPriority="low"
               decoding="async"
             />
             <div className="commercial-intro__veil" />
@@ -1152,7 +1155,7 @@ function App() {
                 draggable="false"
               >
                 <div className="commercial-slide__frame">
-                  <img src={commercialShowcaseCovers[key]} alt={item.title} loading="lazy" decoding="async" />
+                  <ProjectImage src={commercialShowcaseCovers[key]} alt={item.title} loading="lazy" decoding="async" />
                   <div className="project__shade" />
                   <div className="project__top">
                     <span>0{index + 2} / 05</span>
@@ -1218,7 +1221,7 @@ function App() {
 
         <div className="profile-grid">
           <figure className="portrait">
-            <img src="/assets/profile-zhuangwei.png" alt={ui.portrait} loading="lazy" decoding="async" />
+            <ProjectImage src="/assets/profile-zhuangwei.png" alt={ui.portrait} loading="lazy" decoding="async" />
             <figcaption>{t.displayName}</figcaption>
           </figure>
           <div className="profile-narrative">

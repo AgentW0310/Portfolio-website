@@ -126,7 +126,14 @@ export default function LineWaves({
     if (!containerRef.current) return
     const container = containerRef.current
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: Math.min(window.devicePixelRatio, 1.5) })
+    let renderer
+    try {
+      renderer = new Renderer({ alpha: true, premultipliedAlpha: false, dpr: Math.min(window.devicePixelRatio, 1.5) })
+    } catch {
+      // Some mobile and embedded browsers disable WebGL. The decorative
+      // canvas must never take down the portfolio when context creation fails.
+      return
+    }
     const gl = renderer.gl
     gl.clearColor(0, 0, 0, 0)
     let program
@@ -174,6 +181,7 @@ export default function LineWaves({
     }
     let animationFrameId
     const update = (time) => {
+      if (gl.isContextLost()) return
       if (!reduceMotion) animationFrameId = requestAnimationFrame(update)
       program.uniforms.uTime.value = time * 0.001
       currentMouse[0] += 0.04 * (targetMouse[0] - currentMouse[0])

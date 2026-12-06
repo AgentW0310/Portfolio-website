@@ -1,7 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Manrope:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
+@font-face {
+  font-family: Inter;
+  src: url('/fonts/inter-latin-v20.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Manrope;
+  src: url('/fonts/manrope-latin-v23.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root { --cjk-font: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC"; }
+:root:lang(zh-Hant), :root:lang(zh-TW) { --cjk-font: "PingFang TC", "Microsoft JhengHei", "Noto Sans CJK TC"; }
+:root:lang(ja) { --cjk-font: "Hiragino Sans", "Yu Gothic", "Noto Sans CJK JP"; }
 
 :root {
-  font-family: Inter, Manrope, "Noto Sans SC", Arial, sans-serif;
+  font-family: Inter, Manrope, var(--cjk-font), Arial, sans-serif;
   color: #f0f2ef;
   background: #050606;
   font-synthesis: none;
@@ -216,7 +234,7 @@ figure { margin: 0; }
 }
 .about h2, .work__head h2, .practice h2, .archive h2, .commercial h2 {
   margin: 0;
-  font-family: Manrope, "Noto Sans SC", sans-serif;
+  font-family: Manrope, var(--cjk-font), sans-serif;
   font-size: clamp(46px, 5vw, 88px);
   line-height: 1.04;
   letter-spacing: -.055em;
@@ -391,7 +409,7 @@ figure { margin: 0; }
 .project-slide h3,
 .commercial-slide h3 {
   margin: 0;
-  font-family: Manrope, "Noto Sans SC", sans-serif;
+  font-family: Manrope, var(--cjk-font), sans-serif;
   font-size: clamp(64px, 8vw, 145px);
   line-height: .82;
   letter-spacing: -.07em;
@@ -717,7 +735,7 @@ figure { margin: 0; }
 .project-index__heading h1 {
   max-width: 1120px;
   margin: 0;
-  font: 600 clamp(58px, 6.7vw, 118px)/.94 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(58px, 6.7vw, 118px)/.94 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.065em;
 }
 .cjk .project-index__heading h1 {
@@ -798,7 +816,7 @@ figure { margin: 0; }
 }
 .project-index__meta h2 {
   margin: 0;
-  font: 600 clamp(35px, 3.2vw, 58px)/.95 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(35px, 3.2vw, 58px)/.95 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.055em;
 }
 .project-index__meta p {
@@ -984,7 +1002,7 @@ figure { margin: 0; }
 .commercial-feature h3,
 .commercial-hunger h3 {
   margin: 34px 0 0;
-  font: 600 clamp(42px, 5vw, 82px)/.95 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(42px, 5vw, 82px)/.95 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.055em;
 }
 .commercial-feature small,
@@ -1050,7 +1068,7 @@ figure { margin: 0; }
 }
 .commercial-product h3 {
   margin: 25px 0 0;
-  font: 600 clamp(26px, 2.6vw, 42px)/1 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(26px, 2.6vw, 42px)/1 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.04em;
 }
 .commercial-product > p {
@@ -1141,7 +1159,7 @@ figure { margin: 0; }
 }
 .contact-screen h2 {
   margin: auto 0 8vh;
-  font: 600 clamp(76px, 10.5vw, 195px)/.76 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(76px, 10.5vw, 195px)/.76 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.08em;
 }
 .contact-screen h2 span { display: block; }
@@ -1229,7 +1247,7 @@ figure { margin: 0; }
 .autobiography h3 {
   max-width: 850px;
   margin: 65px 0 0;
-  font: 600 clamp(40px, 4.7vw, 78px)/.98 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(40px, 4.7vw, 78px)/.98 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.055em;
 }
 .autobiography__body {
@@ -1273,7 +1291,7 @@ figure { margin: 0; }
   text-transform: uppercase;
 }
 .profile-contact strong {
-  font: 500 clamp(28px, 3vw, 52px)/1 Manrope, "Noto Sans SC", sans-serif;
+  font: 500 clamp(28px, 3vw, 52px)/1 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.05em;
 }
 .profile-contact a {
@@ -1379,7 +1397,7 @@ figure { margin: 0; }
 .commercial-intro h2 {
   max-width: 1050px;
   margin: 0;
-  font: 650 clamp(78px, 9vw, 165px)/.79 Manrope, "Noto Sans SC", sans-serif;
+  font: 650 clamp(78px, 9vw, 165px)/.79 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.07em;
   text-transform: uppercase;
 }
@@ -1523,7 +1541,7 @@ figure { margin: 0; }
 .commercial-page__heading h1 {
   max-width: 1120px;
   margin: 0;
-  font: 600 clamp(58px, 7vw, 122px)/.96 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(58px, 7vw, 122px)/.96 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.065em;
 }
 .cjk .commercial-page__heading h1 { font-weight: 700; letter-spacing: -.045em; }
@@ -1554,7 +1572,7 @@ figure { margin: 0; }
 }
 .commercial-case__intro h2 {
   margin: 0;
-  font: 600 clamp(34px, 4vw, 72px)/.98 Manrope, "Noto Sans SC", sans-serif;
+  font: 600 clamp(34px, 4vw, 72px)/.98 Manrope, var(--cjk-font), sans-serif;
   letter-spacing: -.055em;
 }
 .commercial-case__intro p {
@@ -1753,7 +1771,7 @@ figure { margin: 0; }
     letter-spacing: .12em;
   }
   .mobile-nav nav button strong {
-    font: 500 clamp(25px, 7vw, 34px)/1 Manrope, "Noto Sans SC", sans-serif;
+    font: 500 clamp(25px, 7vw, 34px)/1 Manrope, var(--cjk-font), sans-serif;
     letter-spacing: -.04em;
   }
   .mobile-nav nav button i {
