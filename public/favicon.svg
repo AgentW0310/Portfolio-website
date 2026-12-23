@@ -1,4 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#050606"/>
-  <path d="M15 17h24L23 45h26" fill="none" stroke="#f0f2ef" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 56">
+  <rect width="56" height="56" fill="#191816" rx="12"/>
+  <g transform="translate(28 28)" stroke="#f8f7f4" fill="none" stroke-width="1.75">
+    <ellipse id="loop" rx="10.5" ry="22"/>
+    <use href="#loop" transform="rotate(25.714)"/>
+    <use href="#loop" transform="rotate(51.429)"/>
+    <use href="#loop" transform="rotate(77.143)"/>
+    <use href="#loop" transform="rotate(102.857)"/>
+    <use href="#loop" transform="rotate(128.571)"/>
+    <use href="#loop" transform="rotate(154.286)"/>
+  </g>
 </svg>

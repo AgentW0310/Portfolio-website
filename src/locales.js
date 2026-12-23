@@ -28,7 +28,6 @@ export const localeUi = {
     nextSlide: 'Next slide',
     mainNavigation: 'Main navigation',
     language: 'Language',
-    navigationLabel: 'NAVIGATION',
     backToTop: "BACK TO TOP",
     closeMenu: "Close menu",
     projectNavigation: "Project navigation",
@@ -219,10 +218,6 @@ export function buildExtraLocales(base) {
     nav: ['首頁', '精選作品', '商業作品', '關於我'],
     contact: "聯絡",
     eyebrow: '珠寶 · 時尚物件 · 當代藝術',
-    heroTitle: ['物件', '成為', '身份'],
-    heroSub: 'Zhuangwei Liu 以可穿戴物件為媒介，探觸欲望、身份，以及環繞身體悄然運作的社會秩序。',
-    swipe: '左右滑動瀏覽',
-    aboutLabel: '01 — 個人簡介',
     aboutTitle: "從貼身的珠寶，到面向觀眾的表演",
     aboutBody: "我做珠寶、配飾，也做能拿在手上或戴在身上的物件。創作的起點往往不是一個形狀，而是一種說不出口的情緒、人與人之間的距離，或一個還沒想通的問題。做成實物之後，我就能把它放在眼前，換個角度再看一次。",
     aboutSecond: "我在中國學習設計，後來到倫敦繼續創作。我喜歡造型清楚、卻不把意思說盡的作品。它們可以貼近身體，也能追問身體之外的規則。在獨立創作與產品開發之間，我一直在想，怎麼讓感受、結構與實際生產相互配合。",
@@ -244,10 +239,6 @@ export function buildExtraLocales(base) {
       ['倫敦藝術大學——倫敦時裝學院', 'MA Fashion Artefact / 時尚手工藝品', '2022 — 2026'],
       ['北京服裝學院', '產品設計（珠寶）學士', '2017 — 2021'],
     ],
-    projectsLabel: "02 / 精選作品",
-    projectsTitle: "身體與社會之間的物件",
-    view: "瀏覽作品",
-    projectIntro: '以下四件作品選自完整作品集。網站將研究過程收束為清晰的創作命題，把視覺重心留給完成作品與最終攝影。',
     projects: [
       {
         id: 'forbidden-fruit',
@@ -301,9 +292,6 @@ export function buildExtraLocales(base) {
       ['The Lipsticks', '產品概念', '以模組化結構重新思考彩妝物件的開啟、組合與使用方式', '/assets/projects/other/lipsticks.jpg'],
       ['Silver Bullet', '產品概念', '在精密結構與日常儀式之間展開的彩妝物件', '/assets/projects/other/silver-bullet.jpg'],
     ],
-    commercialLabel: "03 / 商業專案",
-    commercialTitle: ['形', '隨意', '生'],
-    displayName: '劉 莊威',
     commercialIntro: "從珠寶、配飾到節慶禮盒和穿戴式裝置，這些專案記錄了我如何把設計推進到打樣與生產。",
     commercial: {
       dunhuang: { subtitle: "把敦煌圖案帶進一場新年遊戲", type: '新年禮盒 · 產品與視覺開發', body: "這是與敦煌博物館合作的新年禮盒。我把敦煌圖案融入桌遊，再延伸到配件、包裝和成品拍攝，讓收到禮盒的人拆開後就能玩。" },
@@ -312,8 +300,6 @@ export function buildExtraLocales(base) {
       cat: { subtitle: "會動的黑貓", type: '珠寶設計 · 產品開發', body: "耳環由兩個零件組成，戴上後會隨動作輕輕擺動。用很少的線條留住黑貓的神情，也保留一點俏皮。" },
       hunger: { subtitle: "石材、聲音與佩戴", type: '供應鏈協調 · 形態優化 · 生產推進', body: "我在灰鋯石和虎眼石兩個版本的既有方案上，負責與供應商溝通，調整外型與佩戴細節，協助把樣品推進到可正式生產的階段。" },
     },
-    practiceLabel: '03 — 創作實踐',
-    practiceTitle: '以製作與實驗為根基的跨領域實踐。',
     strengths: [
       ['01', '概念與研究', '把文化觀察與社會議題轉化為聚焦、原創且可延展的設計命題。'],
       ['02', '材料與製作', '掌握金工、鑲嵌、模型製作與混合材料實驗，重視觸覺、重量及表面細節。'],
@@ -321,7 +307,6 @@ export function buildExtraLocales(base) {
       ['04', '視覺敘事', '透過造型、攝影、表演與空間展示，為物件建立連貫的視覺世界。'],
     ],
     endSmall: "創作委託、品牌合作與工作機會",
-    endTitle: ['讓新的', '語言', '發生。'],
     copyright: '© 2026 ZHUANGWEI LIU. 版權所有。',
   })
 
@@ -329,10 +314,6 @@ export function buildExtraLocales(base) {
     nav: ["ホーム", "作品集", "商業プロジェクト", "プロフィール"],
     contact: "お問い合わせ",
     eyebrow: 'ジュエリー · ファッションアーティファクト · 現代美術',
-    heroTitle: ['物体が', 'アイデンティティに', 'なる'],
-    heroSub: 'Zhuangwei Liuは、身につける物体を通して、欲望、アイデンティティ、そして身体を取り巻く社会の仕組みを探究する。',
-    swipe: '左右にスワイプ',
-    aboutLabel: '01 — プロフィール',
     aboutTitle: "身に着けるジュエリーから、観客とつくるパフォーマンスまで",
     aboutBody: "ジュエリーやアクセサリー、身に着けたり手に取ったりできるオブジェをつくっています。制作の出発点は、形よりも、うまく言葉にできない感情や、人と人との距離、ふと残った疑問です。手で触れられるものにすると、その感覚を少し離れたところから見つめ直せます。",
     aboutSecond: "中国でデザインを学び、現在はロンドンで制作を続けています。形は明快でも、意味までは決めつけない作品に惹かれます。自主制作と製品開発のどちらでも、感覚をどう形にするか、その形をどうつくるかを考えています。",
@@ -354,10 +335,6 @@ export function buildExtraLocales(base) {
       ['ロンドン芸術大学 ロンドン・カレッジ・オブ・ファッション', 'MA Fashion Artefact', '2022 — 2026'],
       ['北京服装学院', 'プロダクトデザイン（ジュエリー）学士', '2017 — 2021'],
     ],
-    projectsLabel: "02 / 作品集",
-    projectsTitle: "身体と社会、そのあいだにあるもの",
-    view: '作品を見る',
-    projectIntro: 'ポートフォリオから選んだ4つの作品です。リサーチは明確な制作テーマへと整理し、完成作品と最終撮影を中心に構成しています。',
     projects: [
       {
         id: 'forbidden-fruit',
@@ -411,9 +388,6 @@ export function buildExtraLocales(base) {
       ['The Lipsticks', 'プロダクトコンセプト', 'モジュール構造によって化粧品の開閉、組み合わせ、使用方法を再考したプロダクト', '/assets/projects/other/lipsticks.jpg'],
       ['Silver Bullet', 'プロダクトコンセプト', '機械的な精度と日常の儀式性を両立させたコスメティックオブジェ', '/assets/projects/other/silver-bullet.jpg'],
     ],
-    commercialLabel: "03 / 商業プロジェクト",
-    commercialTitle: ["発想を", "かたちに"],
-    displayName: '劉 莊威',
     commercialIntro: "ジュエリーやアクセサリー、ギフトからウェアラブル機器まで。デザインを試作し、製品へと仕上げていく過程を紹介します。",
     commercial: {
       dunhuang: { subtitle: "敦煌の意匠を、新年の遊びに", type: '新年ギフトセット · プロダクト／ビジュアル開発', body: "敦煌博物館と共同制作した新年のギフトセット。敦煌の意匠をボードゲームに取り入れ、付属品やパッケージ、撮影にも展開した。箱を開ければ、その場で遊べる。" },
@@ -422,8 +396,6 @@ export function buildExtraLocales(base) {
       cat: { subtitle: "揺れる黒猫", type: 'ジュエリーデザイン · プロダクト開発', body: "二つのパーツで、身につけると小さく揺れる黒猫のイヤリングを制作した。線を絞り、さりげない遊び心を残している。" },
       hunger: { subtitle: "石と音、耳に着けるかたち", type: 'サプライチェーン連携 · 形状調整 · 量産開発', body: "グレージルコンとタイガーアイの２モデルで、既存のデザインをもとに形状と装着感を調整。取引先とのやり取りや試作から生産に移るまでの工程を支援した。" },
     },
-    practiceLabel: '03 — 制作領域',
-    practiceTitle: '手を動かすことと実験に根ざした、領域横断的な実践。',
     strengths: [
       ['01', 'コンセプトとリサーチ', '文化への観察や社会的な問いを、焦点のある独自のデザイン提案へ変換する。'],
       ['02', '素材と制作', '金工、石留め、模型制作、異素材実験を通して、触覚、重量、仕上げを精密に扱う。'],
@@ -431,7 +403,6 @@ export function buildExtraLocales(base) {
       ['04', 'ビジュアルナラティブ', 'スタイリング、撮影、パフォーマンス、空間展示を通して、オブジェを取り巻く一貫した世界を構築する。'],
     ],
     endSmall: "制作のご依頼・協業・採用に関するご連絡",
-    endTitle: ['新しい', '言語を', 'つくる。'],
     copyright: '© 2026 ZHUANGWEI LIU.',
   })
 

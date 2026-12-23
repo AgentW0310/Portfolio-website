@@ -1,0 +1,38 @@
+export const labels = {
+  en: {
+    theme: { title: 'Appearance', system: 'System', light: 'Light', dark: 'Dark' },
+    scroll: 'Scroll to explore', grid: 'Grid view', list: 'List view', skip: 'Skip to content',
+    copy: 'Copy email address', copied: 'Email copied', photos: 'Photographs',
+    profile: 'View profile', play: 'Play film', enlarge: 'Enlarge', details: 'Project notes',
+    intro: 'I’m Zhuangwei Liu, a designer and artist based in London. I make jewelry, objects and performances around the small gestures that pass between people.',
+    compare: 'Drag to compare', folded: 'Upright', extended: 'Extended', making: 'Practice', menu: 'Menu',
+    share: 'Copy project link', shared: 'Link copied',
+  },
+  zh: {
+    theme: { title: '外观', system: '跟随系统', light: '日间模式', dark: '夜间模式' },
+    scroll: '向下浏览', grid: '网格视图', list: '列表视图', skip: '跳至正文',
+    copy: '复制邮箱地址', copied: '已复制邮箱', photos: '作品图集',
+    profile: '个人简介', play: '播放影片', enlarge: '放大查看', details: '创作笔记',
+    intro: '我是刘庄威，现居伦敦的设计师和艺术家。我用珠宝、物件和表演，捕捉人与人之间那些细微的动作。',
+    compare: '拖动对比', folded: '竖起', extended: '伸展', making: '创作实践', menu: '菜单',
+    share: '复制作品链接', shared: '链接已复制',
+  },
+  'zh-Hant': {
+    theme: { title: '外觀', system: '跟隨系統', light: '日間模式', dark: '夜間模式' },
+    scroll: '向下瀏覽', grid: '網格檢視', list: '列表檢視', skip: '跳至正文',
+    copy: '複製電子郵件地址', copied: '已複製地址', photos: '作品圖集',
+    profile: '個人簡介', play: '播放影片', enlarge: '放大檢視', details: '創作筆記',
+    intro: '我是劉莊威，現居倫敦的設計師與藝術家。我透過珠寶、物件與表演，捕捉人與人之間細微的動作。',
+    compare: '拖曳比較', folded: '豎起', extended: '伸展', making: '創作實踐', menu: '選單',
+    share: '複製作品連結', shared: '連結已複製',
+  },
+  ja: {
+    theme: { title: '外観', system: '端末に合わせる', light: 'ライト', dark: 'ダーク' },
+    scroll: 'スクロール', grid: 'グリッド表示', list: 'リスト表示', skip: '本文へ移動',
+    copy: 'メールアドレスをコピー', copied: 'コピーしました', photos: '作品写真',
+    profile: 'プロフィールを見る', play: '映像を再生', enlarge: '拡大する', details: '制作ノート',
+    intro: 'ロンドンを拠点に活動するデザイナー、アーティストの劉莊威です。人と人のあいだに生まれる小さな仕草を、ジュエリーやオブジェ、パフォーマンスにしています。',
+    compare: 'ドラッグして比較', folded: '垂直', extended: '水平', making: '制作活動', menu: 'メニュー',
+    share: '作品のリンクをコピー', shared: 'コピーしました',
+  },
+}

@@ -1,14 +1,25 @@
 import React from 'react'
-import optimizedImagePaths from './optimizedImagePaths'
+import images from './optimizedImagePaths'
 
-const optimized = new Set(optimizedImagePaths)
+export function imageProps(src, sizes = '100vw') {
+  const image = images[src]
+  return image ? { ...image, sizes: image.srcSet ? sizes : undefined } : { src }
+}
 
-export default function ProjectImage({ src, decoding = 'async', ...props }) {
-  const variant = optimized.has(src) ? '/media/v1/' + src.slice('/assets/'.length) + '.webp' : null
-  const fallback = variant ? (event) => {
+export default function ProjectImage({ src, sizes, decoding = 'async', onError, ...props }) {
+  function recover(event) {
     const image = event.currentTarget
-    if (image.getAttribute('src') !== src) image.src = src
-  } : undefined
+    if (image.hasAttribute('srcset') && image.currentSrc && image.currentSrc !== image.src) {
+      // A missing thumbnail can still be served from the full display file.
+      image.removeAttribute('srcset')
+    } else if (image.getAttribute('src') !== src) {
+      // Browsers without WebP decoding can use the source JPEG or PNG.
+      image.src = src
+      image.removeAttribute('srcset')
+    } else {
+      onError?.(event)
+    }
+  }
 
-  return <img {...props} src={variant || src} decoding={decoding} onError={fallback} />
+  return <img {...imageProps(src, sizes)} {...props} decoding={decoding} onError={recover} />
 }

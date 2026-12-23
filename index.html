@@ -3,31 +3,60 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#050606" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <script>
+      // Match the device or a saved override before the first paint, even in the offline edition.
+      {
+        const root = document.documentElement
+        let mode = 'system'
+        try {
+          const saved = localStorage.getItem('portfolio-theme')
+          if (saved === 'light' || saved === 'dark') mode = saved
+        } catch { /* Storage can be blocked. */ }
+        const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+        root.dataset.appearance = mode
+        root.dataset.theme = root.style.colorScheme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name="theme-color"]').content = '#111214'
+      }
+    </script>
     <meta name="description" content="Zhuangwei Liu is a London-based jewelry, accessory and product designer and contemporary artist working across wearable objects, performance and production." />
     <meta name="author" content="Zhuangwei Liu" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Zhuangwei Liu — Designer & Contemporary Artist" />
     <meta property="og:description" content="Selected jewelry, wearable objects, contemporary art and commercial product work." />
-    <meta property="og:image" content="/assets/projects/after-gameplay/interval-watch.jpg" />
+    <meta property="og:image" content="https://portfolio-website-fa4.pages.dev/assets/projects/forbidden-fruit/gallery/07.jpg" />
+    <meta property="og:image:alt" content="Forbidden Fruit, a wearable object by Zhuangwei Liu" />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/inter-latin-v20.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/syne-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-tight-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Zhuangwei Liu — Jewelry, Accessory & Product Designer</title>
-    <style>html, body { margin: 0; background: #050606; }</style>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Zhuangwei Liu",
+        "alternateName": "刘庄威",
+        "jobTitle": "Jewelry, Accessory and Product Designer",
+        "email": "lzw0310lk@gmail.com",
+        "sameAs": ["https://www.instagram.com/cheungway_lau/"]
+      }
+    </script>
     <script>
       if ('scrollRestoration' in history) history.scrollRestoration = 'manual'
-      if (!location.hash || location.hash === '#') {
-        const cover = document.createElement('link')
-        cover.rel = 'preload'
-        cover.as = 'image'
-        cover.href = '/assets/projects/after-gameplay/interval-watch.jpg'
-        cover.fetchPriority = 'high'
-        document.head.appendChild(cover)
-      }
     </script>
   </head>
   <body>
+    <noscript>
+      <main style="max-width:680px;margin:10vh auto;padding:24px;font:18px/1.5 system-ui">
+        <h1>Zhuangwei Liu</h1>
+        <p>Jewelry, fashion artefacts and contemporary art · London</p>
+        <p>Enable JavaScript to explore the photographs and projects.</p>
+        <a href="mailto:lzw0310lk@gmail.com">lzw0310lk@gmail.com</a>
+      </main>
+    </noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
