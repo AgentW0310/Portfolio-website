@@ -42,6 +42,10 @@ Check both themes on short and tall screens. Test device appearance changes, an 
 
 ## Interaction checks
 
+Touch and trackpad navigation use the same crossfade. Swipe quickly through the five works in each theme, reverse, then cancel a short gesture. Check that no second photograph slides into the frame. On iPhone, check the space behind the Safari toolbar with the bar expanded and collapsed. The photograph and controls stay within the small viewport while the background extends below them.
+
+Right-click a photo, try dragging it out of a link, and long-press it on a phone. Verify that tapping still opens the right project or viewer, and that text and email links retain their normal menus. Keep interactive image overlays covered in both `src/imageProtection.js` and `src/styles.css`. These controls discourage casual saving. Screenshots and direct file access remain possible.
+
 Run `node --test tests/trackpad.test.js` to replay rapid horizontal gestures, inertia and reversals. On a Mac trackpad, swipe three times in the same direction without waiting for the previous animation to finish. Reverse immediately. Verify that one long flick advances one work, the page still scrolls vertically, and opening a work follows the title that is currently selected.
 
 Check the desktop and phone layouts after editing. Try dragging the cover, selecting a work on the lower-left slider, moving with the arrow keys, opening a project from each index view and returning with the browser Back button. Check that a photo can be opened, zoomed and closed with focus restored. Also test reduced motion, the six links in AFTER GAMEPLAY, the draggable comparison in Peeping and both Of Hunger colourways.

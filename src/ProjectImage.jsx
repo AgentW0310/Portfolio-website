@@ -21,5 +21,5 @@ export default function ProjectImage({ src, sizes, decoding = 'async', onError, 
     }
   }
 
-  return <img {...imageProps(src, sizes)} {...props} decoding={decoding} onError={recover} />
+  return <img {...imageProps(src, sizes)} {...props} draggable={false} decoding={decoding} onError={recover} />
 }

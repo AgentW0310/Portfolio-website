@@ -67,21 +67,22 @@ export default function Showcase({ t, current, change, dark, onReady }) {
   const suppress = useRef(0)
   const [wheel] = useState(trackpadSwipe)
   const [previous, setPrevious] = useState(null)
-  const [peek, setPeek] = useState(0)
+  const [neighbour, setNeighbour] = useState(null)
   const wrap = index => (index + projects.length) % projects.length
-  const neighbour = peek ? wrap(current + peek) : null
   const outgoing = previous?.dark === dark && previous.index !== current ? previous : null
   // Keep the four other WebPs mounted and decoded across rapid swipes. Only the
   // current slide starts a PNG. Offline copies have no separate previews.
   const preload = dark && !navigator.connection?.saveData && !!nightPreview(nightCovers[active.id])
 
   // Navigation owns the slide. Images may finish in any order without changing it.
-  function go(index, { swipe = 0, trackpad = 0 } = {}) {
+  function go(index, input) {
     const next = wrap(index)
     if (next === current) return
     document.getElementById('home-cover-preload')?.remove()
-    if (!trackpad) wheel.reset()
-    setPrevious({ index: current, dark, swipe, trackpad })
+    if (input !== 'wheel') wheel.reset()
+    // If the user skips an unpainted cover, keep the last visible one underneath.
+    const pending = outgoing && !section.current.querySelector('.is-current img[data-ready]')
+    setPrevious({ index: pending ? outgoing.index : current, dark, input })
     change(next)
   }
 
@@ -111,7 +112,7 @@ export default function Showcase({ t, current, change, dark, onReady }) {
       const step = wheel.move(e.deltaX * unit, e.timeStamp)
       if (step) {
         settle()
-        flushSync(() => go(current + step, { trackpad: step }))
+        flushSync(() => go(current + step, 'wheel'))
       } else if (wheel.distance) {
         // Move the image on the first input, before committing to a new work.
         stage.dataset.tracking = ''
@@ -151,17 +152,15 @@ export default function Showcase({ t, current, change, dark, onReady }) {
         section.current.dataset.dragging = 'true'
         drag.active = true
       }
-      if (e.pointerType === 'touch') {
+      if (e.pointerType === 'touch' && !preload) {
+        // Warm the next photograph without sliding it into view beside the current one.
         const side = dx < 0 ? 1 : -1
         if (drag.side !== side) {
           drag.side = side
-          // Only mount on a direction change. All other frames bypass React.
-          flushSync(() => setPeek(side))
+          setNeighbour(wrap(current + side))
         }
-        section.current.style.setProperty('--pan', Math.max(-drag.width, Math.min(drag.width, dx)) + 'px')
-      } else {
-        section.current.style.setProperty('--pull', .1 * Math.tanh(6 * dx / drag.width))
       }
+      section.current.style.setProperty('--pull', .1 * Math.tanh(6 * dx / drag.width))
     }
   }
   function end(e) {
@@ -169,23 +168,19 @@ export default function Showcase({ t, current, change, dark, onReady }) {
     if (drag?.id !== e.pointerId) return
     delete section.current.dataset.dragging
     section.current.style.removeProperty('--pull')
-    section.current.style.removeProperty('--pan')
     gesture.current = null
     if (!drag.active) return
     suppress.current = Date.now() + 260
     const dx = e.clientX - drag.x
     const dy = e.clientY - drag.y
     const flick = e.pointerType === 'touch' && e.timeStamp - drag.time < 130 && Math.abs(dx) >= 25
-    if (drag.side) setPeek(0)
+    if (drag.side) setNeighbour(null)
     if (e.type === 'pointerup' && Math.abs(dx) > Math.abs(dy) * 1.2 && (Math.abs(dx) > 38 || flick)) {
-      const direction = dx < 0 ? 1 : -1
-      go(current + direction, { swipe: drag.side === direction ? direction : 0 })
-    } else if (drag.side) {
-      setPrevious({ index: wrap(current + drag.side), dark, cancel: drag.side })
+      go(current + (dx < 0 ? 1 : -1), e.pointerType)
     }
   }
   return <section ref={section} className="stage" data-id={active.id} aria-label={ui.showcaseSlides}
-    data-wheel={outgoing?.trackpad || undefined}
+    data-gesture={outgoing?.input === 'wheel' || outgoing?.input === 'touch' ? '' : undefined}
     onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
     onLostPointerCapture={e => { if (e.target === e.currentTarget) end(e) }}
     onClickCapture={e => {
@@ -196,14 +191,12 @@ export default function Showcase({ t, current, change, dark, onReady }) {
     }}>
     <div className="stage-pictures" aria-hidden="true">
       {projects.map((p, i) => {
-        const hidden = i !== current && i !== (peek ? neighbour : outgoing?.index)
-        if (hidden && !preload) return null
-        const state = hidden ? '' : i === current ? 'is-current' : peek ? 'is-peek' : 'is-out'
-        const side = peek || outgoing?.cancel || -(outgoing?.swipe || 0)
-        return <div className={'stage-frame ' + state} data-id={p.id} key={p.id + dark} hidden={hidden}
-          data-swipe={outgoing?.swipe ? '' : undefined}
-          style={i !== current && side ? { '--side': side * 100 + '%' } : undefined}>
-          <Cover project={p} dark={dark} current={i === current} hidden={hidden} onReady={onReady} />
+        const hidden = i !== current && i !== outgoing?.index
+        const warm = i === neighbour
+        if (hidden && !preload && !warm) return null
+        const state = hidden ? '' : i === current ? 'is-current' : 'is-out'
+        return <div className={'stage-frame ' + state} data-id={p.id} key={p.id + dark} hidden={hidden}>
+          <Cover project={p} dark={dark} current={i === current} hidden={hidden && !warm} onReady={onReady} />
         </div>
       })}
     </div>

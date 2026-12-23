@@ -84,8 +84,13 @@ a, button { color: inherit; -webkit-tap-highlight-color: transparent; touch-acti
 button { font: inherit; padding: 0; background: none; border: 0; cursor: pointer }
 a { text-decoration: none }
 img, svg { display: block }
-img { width: 100%; height: auto; -webkit-user-drag: none }
-button img, a img { user-select: none }
+img { width: 100%; height: auto }
+img, .mark, .stage-hit, .plate-image, .brand-photo, .photograph, .film-stage button, .compare-view, .art-viewer__stage {
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
 svg { flex-shrink: 0 }
 ::selection { background: #672227; color: white }
 :focus-visible { outline: 2px solid currentColor; outline-offset: 5px }
@@ -167,7 +172,21 @@ svg { flex-shrink: 0 }
 .stage {
   position: relative; isolation: isolate; min-height: min(640px,100svh); height: 100vh; height: 100svh;
   background: var(--ground); user-select: none; touch-action: pan-y pinch-zoom; overflow: hidden;
-  transition: color .4s;
+  transition: color .4s, background-color .38s var(--ease);
+}
+/* Keep the photo and controls within the small viewport. Only the backdrop
+   extends behind the browser controls, so resizing the toolbar cannot shift them. */
+@media (pointer: coarse) {
+  .stage {
+    box-sizing: content-box;
+    border-bottom: max(0px, calc(100lvh - 100svh + var(--toolbar-overlap, 0px))) solid transparent;
+  }
+}
+@supports (-webkit-touch-callout: none) {
+  @media (pointer: coarse) and (display-mode: browser) {
+    /* The floating Safari toolbar also reveals content below the large viewport. */
+    .stage { --toolbar-overlap: 72px }
+  }
 }
 .stage-pictures, .stage-hit, .stage-frame { position: absolute; inset: 0 }
 .stage-pictures { overflow: hidden; pointer-events: none; z-index: -1 }
@@ -200,22 +219,21 @@ svg { flex-shrink: 0 }
 .stage-frame.is-current > img { animation: breathe 1.6s var(--ease) }
 .stage-frame.is-out { animation: fade-out 1s both }
 @media (prefers-reduced-motion: no-preference) {
-  /* Touch moves the two adjacent plates directly. Easing starts only on release. */
-  .stage-frame {
-    translate: calc(var(--side, 0%) + var(--pan, 0px)) 0;
-    transition: translate .5s var(--ease);
-  }
-  .stage[data-dragging] .stage-frame { transition: none }
-  .stage-frame.is-current[data-swipe] { --entry: .92 }
   .stage[data-tracking] .is-current > :is(img,.night-exposure) { transition: none }
-  /* Give each new trackpad gesture a shorter dissolve. The camera move continues. */
-  .stage[data-wheel] .stage-frame.is-current {
+  /* Touch and trackpad share the same dissolve and caption timing. */
+  .stage[data-gesture] .stage-frame.is-current {
     --entry: .18;
     animation-duration: .38s;
   }
-  .stage[data-wheel] .stage-caption :is(.stage-meta,i) { animation-duration: .46s }
-  .stage[data-wheel] .display span:nth-child(2) i { animation-delay: .035s }
-  .stage[data-wheel] .stage-track span { transition-duration: .28s }
+  .stage[data-gesture] .stage-caption :is(.stage-meta,i) { animation-duration: .46s }
+  .stage[data-gesture] .display span:nth-child(2) i { animation-delay: .035s }
+  .stage[data-gesture] .stage-track span { transition-duration: .28s }
+  /* Hold the last photo only until a preview or original can take its place. */
+  .stage-pictures:has(.is-out) .is-current:not(:has(img[data-ready])) {
+    --entry: 0;
+    animation-play-state: paused;
+  }
+  .stage-pictures:not(:has(.is-current img[data-ready])) .is-out { animation-play-state: paused }
 }
 .stage-info { position: absolute; z-index: 1; left: var(--edge); top: 53.4%; transform: translateY(-50%); pointer-events: none }
 .stage-meta { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(26px,3.6vh,62px) 4px; animation: enter .7s var(--ease) }
@@ -320,27 +338,41 @@ svg { flex-shrink: 0 }
 @media(max-width: 760px), (max-aspect-ratio: 1/1) {
   :root { --nav: 70px; --edge: clamp(20px,5.4vw,54px) }
   .mast-solid { height: 63px }
-  .stage { height: 100svh; min-height: min(650px,100svh); max-height: 1450px }
+  .stage {
+    height: 100svh; min-height: min(650px,100svh); max-height: 1450px;
+    --keys-inset: clamp(10px,1.6svh,24px);
+    --keys-gap: clamp(14px,2.6svh,32px);
+    --title-gap: clamp(13px,2.2svh,30px);
+  }
   .stage-frame img, .stage-frame[data-id] img {
     height: 60%; top: 0; width: 100%; bottom: auto; object-position: 49% 40%;
     mask-image: linear-gradient(180deg, black 69%, transparent 100%);
   }
   .stage-frame[data-id="forbidden-fruit"] img { height: 60%; top: 4%; object-position: 46% center }
-  .stage-frame[data-id="after-gameplay"] img { height: 54%; top: 6%; object-position: 30% 50% }
+  .stage-frame[data-id="after-gameplay"] img { height: min(56%,118vw); top: 8%; object-position: 30% 50% }
   .stage-frame[data-id="dantes-game"] img { object-position: center 34% }
-  .stage-frame[data-id="peeping"] img { height: 56%; top: 4%; object-position: 69% 45% }
+  .stage-frame[data-id="peeping"] img { height: min(58%,121vw); top: 7%; object-position: 69% 45% }
+  .stage-frame:is([data-id="after-gameplay"],[data-id="peeping"]) > img {
+    mask-image: linear-gradient(180deg, transparent, black 8%, black 69%, transparent);
+  }
   .stage-frame[data-id]::after { background: linear-gradient(180deg, var(--tint) 4%, transparent 20%) }
+  .stage-frame[data-id="flow"] img { height: 65% }
   .stage-frame[data-id="flow"]::after { background: linear-gradient(180deg, var(--tint) 2%, transparent 24%) }
   .stage-frame[data-id="forbidden-fruit"]::after, .stage-frame[data-id="after-gameplay"]::after { background: linear-gradient(180deg, var(--tint) 6%, transparent 11%) }
   .stage-hit { left: 0; bottom: 39% }
-  .stage-info { transform: none; top: auto; bottom: max(111px,13svh) }
-  .stage-meta, .stage[data-id="flow"] .stage-meta { margin: 0 0 17px 1px; max-width: 88vw }
+  /* Anchor the caption to the 44px controls, independent of the number of lines. */
+  .stage-info { transform: none; top: auto; bottom: calc(var(--keys-inset) + 44px + var(--keys-gap)); right: var(--edge) }
+  .stage-meta, .stage[data-id="flow"] .stage-meta { margin: 0 0 var(--title-gap) 1px; max-width: 88vw }
   .stage-meta:not(:lang(en)) { font-size: 11px }
   .stage-meta span { flex-basis: 23px }
-  .display { font-size: min(12.55vw,9.45svh) }
-  .stage:is([data-id="peeping"],[data-id="flow"]) .display { font-size: min(16.65vw,12svh) }
-  .stage-cta { margin: 17px 0 0 1px; padding-block: 8px; font-size: 14px }
-  .stage-bottom { bottom: max(24px,4.1svh); gap: 18px }
+  /* Balance the longest line in each Syne title against the available height. */
+  .display { font-size: min(13.65vw,7.8svh) }
+  .stage[data-id="after-gameplay"] .display { font-size: min(14.25vw,7.95svh) }
+  .stage[data-id="dantes-game"] .display { font-size: min(15.4vw,8.2svh) }
+  .stage[data-id="flow"] .display { font-size: min(20.8vw,11.8svh) }
+  .stage[data-id="peeping"] .display { font-size: min(18.15vw,11svh) }
+  .stage-cta { margin: var(--title-gap) 0 0 1px; padding-block: 8px; font-size: 14px }
+  .stage-bottom { bottom: var(--keys-inset); gap: 18px }
   .stage-keys { gap: 1px }
   .stage-track { width: clamp(44px,13vw,74px) }
   .scroll-link { display: none }
@@ -353,15 +385,17 @@ svg { flex-shrink: 0 }
   .stage-meta { font-size: 8px; gap: 6px }
 }
 @media(max-height: 600px) and (min-aspect-ratio: 4/3) {
-  .stage { min-height: 280px; height: 100svh }
+  .stage { min-height: min(280px,100svh); height: 100svh }
   .stage-hit { left: 34%; bottom: 0 }
-  .stage-info { top: 51%; bottom: auto; transform: translateY(-50%) }
+  .stage-info { top: 50%; bottom: auto; right: auto; transform: translateY(-50%) }
   .stage-frame[data-id] img { width: 70%; height: 100%; top: 0; object-position: 22% 0%; mask-image: linear-gradient(90deg,transparent,black 12%) }
   .stage-frame[data-id="dantes-game"] img { object-position: center 36% }
   .stage-frame[data-id]::after { background: linear-gradient(180deg,var(--tint),transparent 20%) }
-  .display, .stage[data-id] .display { font-size: min(5.3vw,11svh) }
-  .stage-meta, .stage[data-id="flow"] .stage-meta { margin-bottom: 14px; max-width: 34vw; font-size: 8px }
-  .stage-cta { margin-top: 13px; font-size: 12px; padding: 6px 0 }
+  .display, .stage[data-id] .display { font-size: min(5.45vw,11svh) }
+  .stage:is([data-id="peeping"],[data-id="flow"]) .display { font-size: min(6.65vw,13.5svh) }
+  .stage-meta, .stage[data-id="flow"] .stage-meta { margin-bottom: clamp(5px,12svh - 24px,14px); max-width: 34vw; font-size: 8px }
+  .stage-meta:not(:lang(en)) { font-size: 9px }
+  .stage-cta { margin-top: clamp(5px,12svh - 24px,13px); font-size: 12px; padding: 6px 0 }
   .stage-bottom { bottom: clamp(8px,3svh,14px) }
 }
 @media (max-height: 500px) and (orientation: landscape) {
@@ -578,8 +612,9 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 @media(max-width: 760px) {
   .index { scroll-margin-top: 24px }
   .index .section-heading { gap: 6px; align-items: center }
-  .index .heading { font-size: min(6.35vw,10vw - 15px) }
-  .index .heading:not(:lang(en)) { font-size: 10vw }
+  :is(.index,.commercial,.archive) .heading { font-size: min(8.7vw,54px) }
+  :is(.index,.commercial,.archive) .heading:lang(zh) { font-size: min(10vw,54px) }
+  .index .heading:lang(en) { font-size: clamp(18px,9.5vw - 12.5px,54px) }
   .heading sup { font-size: 12px; vertical-align: top; transform: translateY(.3em) }
   .view-switch { flex-shrink: 0; gap: 0 }
   .view-switch button { width: 39px; height: 39px }
@@ -599,8 +634,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   .index-list .plate-image { flex-basis: 21%; aspect-ratio: 1 }
   .commercial { scroll-margin-top: 47px; padding-top: 60px; padding-bottom: 70px }
   .commercial .section-heading { display: block; margin-bottom: 34px }
-  .commercial h2, .archive .heading { font-size: 9vw }
-  .commercial h2:not(:lang(en)), .archive .heading:not(:lang(en)) { font-size: 11vw }
   .commercial header p { max-width: none; margin-top: 19px; font-size: 15px }
   .brand-photo, .brand-year { display: none }
   .brand-links img { display: block; width: 19%; aspect-ratio: 1; object-fit: cover; object-position: 50% 33%; background: white }
@@ -640,7 +673,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   .case-hero { margin: 18px 0 62px }
   .case-hero .photograph img { max-height: none }
   .case-info { margin-bottom: 16px }
-  .case-info .heading { font-size: min(11.1vw,95px) }
+  .case-info .heading { font-size: min(10.6vw,62px); word-break: keep-all }
   .case-info h2 { font-size: 20px; margin-bottom: 18px }
   .case-info p { line-height: 1.57 }
   .case-info .text-link { margin-top: 16px }
@@ -697,7 +730,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 @keyframes open-page { from { opacity: 0; transform: translateY(18px) } }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
-  .stage-frame.is-out, .stage-frame.is-peek { display: none }
+  .stage-frame.is-out { display: none }
 }
 
 /* Two mechanical positions of Peeping, and two materials for Of Hunger. */
@@ -723,16 +756,12 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 }
 @media(max-width: 760px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
   .stage-frame[data-id="forbidden-fruit"] img { height: 54%; object-position: 45% 50% }
-  .stage-frame[data-id="after-gameplay"] img, .stage-frame[data-id="dantes-game"] img { height: 51% }
-  .stage-info { bottom: 99px }
-  .stage-meta, .stage[data-id="flow"] .stage-meta { margin-bottom: 13px }
-  .stage-cta { margin-top: 13px }
+  .stage-frame[data-id="after-gameplay"] img { height: 53% }
+  .stage-frame[data-id="dantes-game"] img { height: 56% }
 }
 @media (max-height: 650px) and (max-aspect-ratio: 1/1) {
-  .stage { min-height: 560px }
+  .stage { min-height: min(560px,100svh) }
   .stage-frame[data-id] img { height: 50% }
-  .stage-info { bottom: 89px }
-  .stage-bottom { bottom: 18px }
 }
 @media(min-aspect-ratio: 1/1) and (max-aspect-ratio: 13/10) and (min-width:761px) {
   .stage-frame[data-id="forbidden-fruit"] img { object-position: 33% center }
@@ -812,20 +841,20 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 }
 @media (max-aspect-ratio:1/1), (max-width:760px) and (min-height:601px), (max-width:760px) and (aspect-ratio < 4/3) {
   [data-theme="dark"] .stage-frame[data-id] {
-    --spread: 100%; --end: 64%; --height: min(124vw, calc(var(--end) - 46px));
+    --spread: 100%; --end: 66%; --height: min(124vw, calc(var(--end) - 46px));
     --focus: 44% center;
   }
   [data-theme="dark"] .stage-frame[data-id="after-gameplay"] {
-    --end: 62%; --height: min(115vw, calc(var(--end) - 58px)); --focus: 24% center;
+    --end: 65%; --height: min(115vw, calc(var(--end) - 58px)); --focus: 24% center;
   }
   [data-theme="dark"] .stage-frame[data-id="flow"] {
-    --end: 63%; --height: min(114vw, calc(var(--end) - 34px)); --focus: 15% 38%;
+    --end: 67%; --height: min(114vw, calc(var(--end) - 34px)); --focus: 15% 38%;
   }
   [data-theme="dark"] .stage-frame[data-id="dantes-game"] {
     --end: 62%; --height: var(--end); --focus: center 36%;
   }
   [data-theme="dark"] .stage-frame[data-id="peeping"] {
-    --end: 62%; --height: min(114vw, calc(var(--end) - 36px)); --focus: 70% 36%;
+    --end: 67%; --height: min(114vw, calc(var(--end) - 36px)); --focus: 70% 36%;
   }
   [data-theme="dark"] .stage-frame[data-id] > :is(img,.night-exposure) { inset: auto 0 calc(100% - var(--end)) }
   [data-theme="dark"] .stage-frame[data-id]::after {
@@ -840,7 +869,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 }
 @media (prefers-reduced-motion:no-preference) {
   [data-theme="dark"] .stage-frame.is-current > :is(img,.night-exposure) { animation: studio-arrive 1.65s var(--ease) }
-  /* Only the photograph waits. Never pause the slide, caption or touch response. */
+  /* Start the camera movement when the photograph is ready. */
   .stage-frame.is-current > img:not([data-ready]) { animation-play-state: paused; opacity: 0 }
   .stage-frame.is-current > img[data-ready] { transition-property: translate, scale, opacity }
 }
