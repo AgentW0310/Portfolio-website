@@ -13,55 +13,47 @@ function DisplayTitle({ project }) {
   </h1>
 }
 
-function Cover({ project, dark, current, next, back, onReady }) {
+function Cover({ project, dark, current, hidden, onReady }) {
   const photo = useRef(null)
   const [failed, setFailed] = useState(false)
   const [loaded, setLoaded] = useState(false)
-  const [previewReady, setPreviewReady] = useState(false)
   const [previewFailed, setPreviewFailed] = useState(false)
   const night = dark && nightCovers[project.id]
   const preview = !previewFailed && nightPreview(night)
   const source = failed ? preview : night
-  const visible = previewReady || loaded
   useEffect(() => {
+    if (hidden) {
+      setLoaded(false)
+      return
+    }
     const image = photo.current
     if (!image) return
     return () => {
       // Detached images otherwise continue competing for bandwidth on rapid reversals.
       if (!image.isConnected && !image.complete) image.removeAttribute('src')
     }
-  }, [source])
+  }, [source, hidden])
   // A prefetched neighbour can become current without firing another load event.
   useEffect(() => { if (current && loaded) onReady() }, [current, loaded, onReady])
   function ready(event) {
     event.currentTarget.dataset.ready = 'true'
     setLoaded(true)
   }
-  useEffect(() => {
-    if (!current || !preview || !visible || window.scrollY >= innerHeight ||
-        navigator.connection?.saveData || /2g/.test(navigator.connection?.effectiveType)) return
-    // Warm both swipe directions without downloading any offscreen PNG masters.
-    const neighbours = [next, back].map(path => {
-      const image = new Image()
-      image.fetchPriority = 'low'
-      image.decoding = 'async'
-      image.src = nightPreview(path)
-      image.decode?.().catch(() => {})
-      return image
-    })
-    return () => { for (const image of neighbours) image.removeAttribute('src') }
-  }, [current, preview, visible, next, back])
   const shared = { alt: '', draggable: false, fetchPriority: current ? 'high' : 'low', onLoad: ready }
   if (source) return <div className="night-exposure">
-    <img {...shared} className="night-full" ref={photo} src={current || loaded ? source : undefined}
+    {!hidden && <img {...shared} className="night-full" ref={photo} src={current || loaded ? source : undefined}
       onError={() => {
         if (failed) setPreviewFailed(true)
         else setFailed(true)
-      }}/>
+      }}/>}
     {preview && !failed && <img {...shared} className="night-preview" src={preview} decoding="async"
-      onLoad={event => { event.currentTarget.dataset.ready = 'true'; setPreviewReady(true) }}
+      onLoad={({ currentTarget: image }) => {
+        image.dataset.ready = 'true'
+        if (hidden) image.decode?.().catch(() => {})
+      }}
       onError={() => setPreviewFailed(true)}/>}
   </div>
+  if (hidden) return null
   return <ProjectImage {...shared} src={project.hero} onError={ready}
     sizes={project.id === 'dantes-game' ? '(max-width: 760px) 100vw, 61vw' : '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'} />
 }
@@ -78,13 +70,15 @@ export default function Showcase({ t, current, change, dark, onReady }) {
   const wrap = index => (index + projects.length) % projects.length
   const neighbour = peek ? wrap(current + peek) : null
   const outgoing = previous?.dark === dark && previous.index !== current ? previous : null
+  // Keep the four other WebPs mounted and decoded across rapid swipes. Only the
+  // current slide starts a PNG. Offline copies have no separate previews.
+  const preload = dark && !navigator.connection?.saveData && !!nightPreview(nightCovers[active.id])
 
   // Navigation owns the slide. Images may finish in any order without changing it.
   function go(index, swipe = 0) {
     const next = wrap(index)
     if (next === current) return
     document.getElementById('home-cover-preload')?.remove()
-    document.getElementById('home-full-preload')?.remove()
     setPrevious({ index: current, dark, swipe })
     change(next)
   }
@@ -193,14 +187,14 @@ export default function Showcase({ t, current, change, dark, onReady }) {
     }}>
     <div className="stage-pictures" aria-hidden="true">
       {projects.map((p, i) => {
-        if (i !== current && i !== (peek ? neighbour : outgoing?.index)) return null
-        const state = i === current ? 'is-current' : peek ? 'is-peek' : 'is-out'
+        const hidden = i !== current && i !== (peek ? neighbour : outgoing?.index)
+        if (hidden && !preload) return null
+        const state = hidden ? '' : i === current ? 'is-current' : peek ? 'is-peek' : 'is-out'
         const side = peek || outgoing?.cancel || -(outgoing?.swipe || 0)
-        return <div className={'stage-frame ' + state} data-id={p.id} key={p.id + dark}
+        return <div className={'stage-frame ' + state} data-id={p.id} key={p.id + dark} hidden={hidden}
           data-swipe={outgoing?.swipe ? '' : undefined}
           style={i !== current && side ? { '--side': side * 100 + '%' } : undefined}>
-          <Cover project={p} dark={dark} current={i === current} onReady={onReady}
-            next={nightCovers[projects[wrap(i + 1)].id]} back={nightCovers[projects[wrap(i - 1)].id]} />
+          <Cover project={p} dark={dark} current={i === current} hidden={hidden} onReady={onReady} />
         </div>
       })}
     </div>

@@ -32,7 +32,9 @@ The header offers System, Light and Dark. System follows the device in real time
 
 The dark home carousel uses five full-scene relighting edits in `public/media/relit`. After replacing a PNG, run `node scripts/night-previews.mjs` with cwebp installed. Commit the PNG and its same-dimension WebP preview together. Both layers share the framing and motion in `src/styles.css`. The original PNG fades in over the preview. The portable edition uses the embedded PNG directly.
 
-Only the active night slide requests a full PNG. Its two neighbours prepare small previews when data settings allow. Selecting a project updates its title, number and links independently of network completion. When reordering the slides, update the first preload in `vite.config.js` and check the mappings in `src/nightCovers.js`. To test, hold the PNG requests open and swipe forwards, backwards and across several works, then check that the visible title opens the correct project. Release the requests and confirm the last selection remains active.
+The dark homepage preloads all five WebP previews in the document head, with high priority for the first. The carousel keeps these images mounted during swipes. An explicit browser data-saving preference skips the four background requests. Only the active slide starts a full PNG download. Selecting a project updates its title, number and links independently of network completion. When reordering the slides, update the first preload in `vite.config.js` and check the mappings in `src/nightCovers.js`.
+
+To test a cold dark visit, hold the PNG requests open. Check that all five previews load once before any swipe, with just one PNG requested. Swipe through the entire carousel in both directions and check that the visible title opens the correct project. Release the requests and confirm the last selection remains active. A light visit or direct project link should request no night images.
 
 The light carousel, index and case studies retain the original photography. The Peeping mask is only used in the light desktop layout. Reduced motion keeps the controls available with static images.
 
