@@ -5,7 +5,7 @@ import { pad } from './content'
 import ProjectImage from './ProjectImage'
 import { describeImage } from './descriptions'
 
-function Selected({ t, list, onList }) {
+function Selected({ t, list, onList, deferGrid }) {
   const l = labels[t.lang]
   return <section className="index section" tabIndex={-1} id="projects">
     <div className="section-heading">
@@ -19,8 +19,8 @@ function Selected({ t, list, onList }) {
     <div className={list ? 'index-list' : 'index-grid'}>
       {t.projects.map((p, i) => <a key={p.id} href={p.href} className="plate" data-reveal="">
         <div className="plate-image">
-          <ProjectImage src={p.indexCover} alt="" loading="lazy"
-            sizes={list ? '130px' : i === 4 ? '92vw' : '(min-width: 761px) 45vw, 91vw'}/>
+          {!deferGrid && <ProjectImage src={p.indexCover} alt="" loading="lazy"
+            sizes={list ? '130px' : i === 4 ? '92vw' : '(min-width: 761px) 45vw, 91vw'}/>}
           <span className="hover-arrow"><Icon size={30}/></span>
         </div>
         <div className="plate-info">
@@ -75,10 +75,10 @@ function Archive({ t, view }) {
   </section>
 }
 
-export default function Index({ t, list, onList, view }) {
+export default function Index({ t, list, onList, view, deferGrid }) {
   const l = labels[t.lang]
   return <>
-    <Selected t={t} list={list} onList={onList}/>
+    <Selected t={t} list={list} onList={onList} deferGrid={deferGrid}/>
     <Commercial t={t}/>
     <Archive t={t} view={view}/>
     <section className="profile-teaser section" data-reveal="">

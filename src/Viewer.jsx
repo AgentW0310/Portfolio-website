@@ -97,6 +97,8 @@ export default function Viewer({ items, initialIndex = 0, title, language, onClo
     const opener = document.activeElement
     const root = document.documentElement
     const previousOverflow = root.style.overflow
+    const openingWidth = window.innerWidth
+    const openingY = window.scrollY
     root.style.overflow = 'hidden'
     element.showModal()
     function resize() {
@@ -110,6 +112,10 @@ export default function Viewer({ items, initialIndex = 0, title, language, onClo
       element.close()
       root.style.overflow = previousOverflow
       if (opener?.isConnected) opener.focus({ preventScroll: true })
+      // The browser can move the locked document on rotation, even after rotating back.
+      if (opener?.isConnected && window.innerWidth === openingWidth && window.scrollY !== openingY) {
+        window.scrollTo({ top: openingY, behavior: 'instant' })
+      }
     }
   }, [])
 

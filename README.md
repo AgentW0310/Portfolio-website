@@ -30,7 +30,11 @@ For an offline review, run `pnpm portable` and open `review/Zhuangwei Liu.html` 
 
 The header offers System, Light and Dark. System follows the device in real time. A manual choice is saved under `portfolio-theme` and synchronised between tabs. When storage is unavailable the choice works for the open page. The head script in `index.html` sets the initial colour scheme before React mounts. Keep those theme colours in sync with `src/useTheme.js` and the theme variables in `src/styles.css`.
 
-The dark home carousel uses five complete AI relighting edits of the corresponding photographs. Each scene in `public/media/relit` contains both the subject and the background. They move as one during entry and drag. Use `src/nightCovers.js` to map each edit to its project and `src/styles.css` to frame it on different screens. Update the preload and offline export if changing the file paths. The light carousel, index and case studies retain the original photography. The Peeping mask is only used in the light desktop layout. Reduced motion keeps the controls available with static images.
+The dark home carousel uses five full-scene relighting edits in `public/media/relit`. After replacing a PNG, run `node scripts/night-previews.mjs` with cwebp installed. Commit the PNG and its same-dimension WebP preview together. Both layers share the framing and motion in `src/styles.css`. The original PNG fades in over the preview. The portable edition uses the embedded PNG directly.
+
+Only the active night slide requests a full PNG. Its two neighbours prepare small previews when data settings allow. Selecting a project updates its title, number and links independently of network completion. When reordering the slides, update the first preload in `vite.config.js` and check the mappings in `src/nightCovers.js`. To test, hold the PNG requests open and swipe forwards, backwards and across several works, then check that the visible title opens the correct project. Release the requests and confirm the last selection remains active.
+
+The light carousel, index and case studies retain the original photography. The Peeping mask is only used in the light desktop layout. Reduced motion keeps the controls available with static images.
 
 Check both themes on short and tall screens. Test device appearance changes, an explicit override, reload, and returning to System.
 

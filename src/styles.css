@@ -181,12 +181,12 @@ svg { flex-shrink: 0 }
 }
 @media (prefers-reduced-motion: no-preference) {
   /* Expand by the drag distance on either side to keep the photograph edge-to-edge. */
-  .stage-frame img {
+  .stage-frame > img, .night-exposure {
     translate: calc(var(--pull,0) * 50%) 0;
     scale: calc(1 + max(var(--pull,0), -1 * var(--pull,0)));
     transition: translate .24s ease-out, scale .24s ease-out;
   }
-  .stage[data-dragging] .stage-frame.is-current img { transition: none }
+  .stage[data-dragging] .stage-frame.is-current > img, .stage[data-dragging] .night-exposure { transition: none }
 }
 .stage-frame::after {
   content: ''; position: absolute; inset: 0;
@@ -197,9 +197,17 @@ svg { flex-shrink: 0 }
 .stage-frame[data-id="peeping"] img { width: 67%; height: 100%; object-position: 70% 40%; mask-image: linear-gradient(90deg,transparent,black 23%) }
 .stage-frame[data-id="dantes-game"] img { width: 61%; height: 100%; object-position: center 37%; mask-image: linear-gradient(90deg,transparent,black 14%) }
 .stage-frame.is-current { z-index: 1; animation: dissolve .75s var(--ease) }
-.stage-frame.is-current img { animation: breathe 1.6s var(--ease) }
-.stage-frame.is-loading { visibility: hidden }
+.stage-frame.is-current > img { animation: breathe 1.6s var(--ease) }
 .stage-frame.is-out { animation: fade-out 1s both }
+@media (prefers-reduced-motion: no-preference) {
+  /* Touch moves the two adjacent plates directly. Easing starts only on release. */
+  .stage-frame {
+    translate: calc(var(--side, 0%) + var(--pan, 0px)) 0;
+    transition: translate .5s var(--ease);
+  }
+  .stage[data-dragging] .stage-frame { transition: none }
+  .stage-frame.is-current[data-swipe] { --entry: .92 }
+}
 .stage-info { position: absolute; z-index: 1; left: var(--edge); top: 53.4%; transform: translateY(-50%); pointer-events: none }
 .stage-meta { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(26px,3.6vh,62px) 4px; animation: enter .7s var(--ease) }
 .stage-meta b { width: 7px; height: 7px; background: var(--hot); border-radius: 50%; display: block }
@@ -239,7 +247,7 @@ svg { flex-shrink: 0 }
 }
 
 @keyframes fade-out { 0%, 75% { opacity: 1 } 100% { opacity: 0 } }
-@keyframes dissolve { from { opacity: 0 } }
+@keyframes dissolve { from { opacity: var(--entry,0) } }
 @keyframes breathe { from { transform: scale(1.065) } }
 @keyframes lift { from { opacity: .12; transform: translate3d(0,95%,0) } }
 .stage-frame[data-id="forbidden-fruit"]::after { background: none }
@@ -680,7 +688,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 @keyframes open-page { from { opacity: 0; transform: translateY(18px) } }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important }
-  .stage-frame.is-out { display: none }
+  .stage-frame.is-out, .stage-frame.is-peek { display: none }
 }
 
 /* Two mechanical positions of Peeping, and two materials for Of Hunger. */
@@ -761,10 +769,23 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 [data-theme="dark"] .stage-frame[data-id="peeping"] {
   --spread: 71%; --height: min(100%,74vw); --focus: 65% 34%; --fade: 14%;
 }
-[data-theme="dark"] .stage-frame[data-id] img {
+[data-theme="dark"] .stage-frame[data-id] > :is(img,.night-exposure) {
+  position: absolute;
   width: var(--spread); height: var(--height); inset: auto 0 0 auto;
   object-fit: cover; object-position: var(--focus);
   mask: none;
+}
+/* Both exposures use precisely the same crop and share one continuous camera move. */
+.night-exposure { isolation: isolate; --handoff: .36s }
+[data-theme="dark"] .stage-frame[data-id] .night-exposure img {
+  width: 100%; height: 100%; inset: 0; object-position: var(--focus); mask: none;
+}
+.night-full { z-index: 1; transition: opacity var(--handoff) ease-out }
+.night-full[data-ready] + .night-preview { visibility: hidden; transition: visibility 0s var(--handoff) }
+.night-exposure img:not([data-ready]) { opacity: 0 }
+/* Give each unpainted plate a pool of studio light until the original arrives. */
+[data-theme="dark"] .stage-frame:not(:has(img[data-ready])) {
+  background: radial-gradient(ellipse at 68% 36%,color-mix(in srgb,var(--tint) 17%,#141419),var(--studio) 68%);
 }
 [data-theme="dark"] .stage-frame[data-id]::after {
   --left: calc(100% - var(--spread));
@@ -797,7 +818,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   [data-theme="dark"] .stage-frame[data-id="peeping"] {
     --end: 62%; --height: min(114vw, calc(var(--end) - 36px)); --focus: 70% 36%;
   }
-  [data-theme="dark"] .stage-frame[data-id] img { inset: auto 0 calc(100% - var(--end)) }
+  [data-theme="dark"] .stage-frame[data-id] > :is(img,.night-exposure) { inset: auto 0 calc(100% - var(--end)) }
   [data-theme="dark"] .stage-frame[data-id]::after {
     --top: calc(var(--end) - var(--height));
     background:
@@ -809,11 +830,10 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   [data-theme="dark"] .stage .stage-frame[data-id] { --end: 56% }
 }
 @media (prefers-reduced-motion:no-preference) {
-  [data-theme="dark"] .stage-frame.is-current img { animation: studio-arrive 1.65s var(--ease) }
-  /* Hold the previous exposure when the next image has not loaded yet. */
-  .stage-pictures:has(.is-current img:not([data-ready])) :is(.stage-frame,.stage-frame img) {
-    animation-play-state: paused;
-  }
+  [data-theme="dark"] .stage-frame.is-current > :is(img,.night-exposure) { animation: studio-arrive 1.65s var(--ease) }
+  /* Only the photograph waits. Never pause the slide, caption or touch response. */
+  .stage-frame.is-current > img:not([data-ready]) { animation-play-state: paused; opacity: 0 }
+  .stage-frame.is-current > img[data-ready] { transition-property: translate, scale, opacity }
 }
 @keyframes studio-arrive {
   from { transform: translate3d(.75%,0,0) scale(1.05) }

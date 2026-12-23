@@ -1,4 +1,4 @@
-import React, { useEffect, useLayoutEffect, useState, useRef } from 'react'
+import React, { useCallback, useEffect, useLayoutEffect, useState, useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { copy } from './content'
 import { detectInitialLanguage } from './locales'
@@ -73,12 +73,21 @@ export default function App() {
   const [slide, setSlide] = useState(0)
   const [list, setList] = useState(false)
   const [route, setRoute] = useState(hash)
+  const [deferGrid, setDeferGrid] = useState(() => theme === 'dark' && route === '#/' && window.scrollY === 0)
+  const unlockGrid = useCallback(() => setDeferGrid(false), [])
   const [viewer, setViewer] = useState(null)
   const t = copy[lang]
   const selected = [...t.projects, ...t.commissions].find(p => p.href === route)
   const profile = route === '#/about'
   const home = !selected && !profile
   useNavigation(route, setRoute, setViewer)
+  // Native lazy loading starts several cards below the fold on phones.
+  // Give the first night photograph the connection until it arrives or the visitor scrolls.
+  useEffect(() => {
+    if (!deferGrid) return
+    window.addEventListener('scroll', unlockGrid, { passive: true, once: true })
+    return () => window.removeEventListener('scroll', unlockGrid)
+  }, [deferGrid, unlockGrid])
   useEffect(() => {
     document.documentElement.lang = t.ui.htmlLang
     try { localStorage.setItem('portfolio-language', lang) } catch { /* private browsing */ }
@@ -106,8 +115,8 @@ export default function App() {
       route={route} appearance={mode} chooseAppearance={choose}/>
     <main id="main" tabIndex={-1}>
       {home && <>
-        <Showcase t={t} current={slide} change={setSlide} dark={theme === 'dark'}/>
-        <Index t={t} list={list} onList={setList} view={view}/>
+        <Showcase t={t} current={slide} change={setSlide} dark={theme === 'dark'} onReady={unlockGrid}/>
+        <Index t={t} list={list} onList={setList} view={view} deferGrid={deferGrid && route === '#/' && theme === 'dark'}/>
       </>}
       {selected && <Case key={selected.id} project={selected} t={t} view={view}/>}
       {profile && <Profile t={t}/>}

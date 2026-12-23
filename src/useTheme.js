@@ -57,7 +57,8 @@ export default function useTheme() {
     pageTransition(async () => {
       flushSync(save)
       // Avoid a blank cover in the reveal without blocking the page on a slow network.
-      const cover = document.querySelector('.stage-frame.is-current img')
+      const frame = document.querySelector('.stage-frame.is-current')
+      const cover = frame?.querySelector('.night-preview') || frame?.querySelector('img')
       if (cover?.decode && window.scrollY < innerHeight) {
         await Promise.race([cover.decode().catch(() => {}), new Promise(done => setTimeout(done, 350))])
       }
