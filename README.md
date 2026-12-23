@@ -42,4 +42,6 @@ Check both themes on short and tall screens. Test device appearance changes, an 
 
 ## Interaction checks
 
+Run `node --test tests/trackpad.test.js` to replay rapid horizontal gestures, inertia and reversals. On a Mac trackpad, swipe three times in the same direction without waiting for the previous animation to finish. Reverse immediately. Verify that one long flick advances one work, the page still scrolls vertically, and opening a work follows the title that is currently selected.
+
 Check the desktop and phone layouts after editing. Try dragging the cover, selecting a work on the lower-left slider, moving with the arrow keys, opening a project from each index view and returning with the browser Back button. Check that a photo can be opened, zoomed and closed with focus restored. Also test reduced motion, the six links in AFTER GAMEPLAY, the draggable comparison in Peeping and both Of Hunger colourways.

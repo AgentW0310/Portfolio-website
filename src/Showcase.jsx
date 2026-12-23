@@ -5,6 +5,7 @@ import { pad } from './content'
 import ProjectImage from './ProjectImage'
 import { labels } from './labels'
 import nightCovers, { nightPreview } from './nightCovers'
+import { trackpadSwipe } from './trackpad'
 
 function DisplayTitle({ project }) {
   const words = project.id === 'after-gameplay' ? ['After', 'Gameplay'] : project.title.split(' ')
@@ -64,7 +65,7 @@ export default function Showcase({ t, current, change, dark, onReady }) {
   const section = useRef()
   const gesture = useRef()
   const suppress = useRef(0)
-  const wheel = useRef({ time: 0, distance: 0, direction: 0 })
+  const [wheel] = useState(trackpadSwipe)
   const [previous, setPrevious] = useState(null)
   const [peek, setPeek] = useState(0)
   const wrap = index => (index + projects.length) % projects.length
@@ -75,11 +76,12 @@ export default function Showcase({ t, current, change, dark, onReady }) {
   const preload = dark && !navigator.connection?.saveData && !!nightPreview(nightCovers[active.id])
 
   // Navigation owns the slide. Images may finish in any order without changing it.
-  function go(index, swipe = 0) {
+  function go(index, { swipe = 0, trackpad = 0 } = {}) {
     const next = wrap(index)
     if (next === current) return
     document.getElementById('home-cover-preload')?.remove()
-    setPrevious({ index: current, dark, swipe })
+    if (!trackpad) wheel.reset()
+    setPrevious({ index: current, dark, swipe, trackpad })
     change(next)
   }
 
@@ -93,34 +95,40 @@ export default function Showcase({ t, current, change, dark, onReady }) {
         go(current + (event.key === 'ArrowLeft' ? -1 : 1))
       }
     }
-    // Absorb same-direction momentum, but allow a deliberate reverse swipe immediately.
-    function onWheel(e) {
-      if (e.ctrlKey || e.shiftKey || e.defaultPrevented || !e.deltaX ||
-          Math.abs(e.deltaX) < 1.5 * Math.abs(e.deltaY) || document.querySelector('dialog[open], .languages')) return
-      const w = wheel.current
-      if (e.timeStamp - w.time > 170) { w.distance = 0; w.direction = 0 }
-      w.time = e.timeStamp
-      if (e.cancelable) e.preventDefault()
-      if (Math.sign(e.deltaX) === w.direction) {
-        w.distance = 0
-        return
+    let release
+    function settle() {
+      clearTimeout(release)
+      if (stage.hasAttribute('data-tracking')) {
+        delete stage.dataset.tracking
+        stage.style.removeProperty('--pull')
       }
-      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? stage.clientWidth : 1
-      w.distance += e.deltaX * unit
-      if (Math.abs(w.distance) >= 44) {
-        w.direction = Math.sign(w.distance)
-        w.distance = 0
-        go(current + w.direction)
+    }
+    function onWheel(e) {
+      if (e.ctrlKey || e.shiftKey || e.metaKey || e.defaultPrevented || gesture.current || !e.deltaX ||
+          Math.abs(e.deltaX) < 1.5 * Math.abs(e.deltaY) || document.querySelector('dialog[open], .languages')) return
+      if (e.cancelable) e.preventDefault()
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 100 : 1
+      const step = wheel.move(e.deltaX * unit, e.timeStamp)
+      if (step) {
+        settle()
+        flushSync(() => go(current + step, { trackpad: step }))
+      } else if (wheel.distance) {
+        // Move the image on the first input, before committing to a new work.
+        stage.dataset.tracking = ''
+        stage.style.setProperty('--pull', Math.max(-.1, Math.min(.1, -2.7 * wheel.distance / innerWidth)))
+        clearTimeout(release)
+        release = setTimeout(settle, 90)
       }
     }
     const stage = section.current
     stage.addEventListener('wheel', onWheel, { passive: false })
     window.addEventListener('keydown', onKey)
     return () => {
+      settle()
       stage.removeEventListener('wheel', onWheel)
       window.removeEventListener('keydown', onKey)
     }
-  })
+  }, [current, dark, projects.length, wheel])
 
   function start(e) {
     if (!e.isPrimary || e.button !== 0) return
@@ -171,12 +179,13 @@ export default function Showcase({ t, current, change, dark, onReady }) {
     if (drag.side) setPeek(0)
     if (e.type === 'pointerup' && Math.abs(dx) > Math.abs(dy) * 1.2 && (Math.abs(dx) > 38 || flick)) {
       const direction = dx < 0 ? 1 : -1
-      go(current + direction, drag.side === direction ? direction : 0)
+      go(current + direction, { swipe: drag.side === direction ? direction : 0 })
     } else if (drag.side) {
       setPrevious({ index: wrap(current + drag.side), dark, cancel: drag.side })
     }
   }
   return <section ref={section} className="stage" data-id={active.id} aria-label={ui.showcaseSlides}
+    data-wheel={outgoing?.trackpad || undefined}
     onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
     onLostPointerCapture={e => { if (e.target === e.currentTarget) end(e) }}
     onClickCapture={e => {

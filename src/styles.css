@@ -207,6 +207,15 @@ svg { flex-shrink: 0 }
   }
   .stage[data-dragging] .stage-frame { transition: none }
   .stage-frame.is-current[data-swipe] { --entry: .92 }
+  .stage[data-tracking] .is-current > :is(img,.night-exposure) { transition: none }
+  /* Give each new trackpad gesture a shorter dissolve. The camera move continues. */
+  .stage[data-wheel] .stage-frame.is-current {
+    --entry: .18;
+    animation-duration: .38s;
+  }
+  .stage[data-wheel] .stage-caption :is(.stage-meta,i) { animation-duration: .46s }
+  .stage[data-wheel] .display span:nth-child(2) i { animation-delay: .035s }
+  .stage[data-wheel] .stage-track span { transition-duration: .28s }
 }
 .stage-info { position: absolute; z-index: 1; left: var(--edge); top: 53.4%; transform: translateY(-50%); pointer-events: none }
 .stage-meta { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(26px,3.6vh,62px) 4px; animation: enter .7s var(--ease) }
