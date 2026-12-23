@@ -863,6 +863,14 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
       linear-gradient(180deg, var(--studio) var(--top), transparent calc(var(--top) + 6%)),
       linear-gradient(180deg, #070709af, transparent 15%, transparent calc(var(--end) - 15%), var(--studio) var(--end));
   }
+  /* Center the bridge of the eyewear in the stacked layout. Each original
+     has a different axis. Keep the left edge and crop the excess on the right. */
+  [data-theme="light"] .stage-frame[data-id="dantes-game"] > img {
+    left: 0; right: auto; width: calc(50% / .4777); object-position: 47.77% 34%;
+  }
+  [data-theme="dark"] .stage-frame[data-id="dantes-game"] .night-exposure img {
+    right: auto; width: calc(50% / .475); object-position: 47.5% 36%;
+  }
 }
 @media (max-height:760px) and (max-aspect-ratio:1/1) {
   [data-theme="dark"] .stage .stage-frame[data-id] { --end: 56% }

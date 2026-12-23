@@ -56,7 +56,7 @@ function Cover({ project, dark, current, hidden, onReady }) {
   </div>
   if (hidden) return null
   return <ProjectImage {...shared} src={project.hero} onError={ready}
-    sizes={project.id === 'dantes-game' ? '(max-width: 760px) 100vw, 61vw' : '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'} />
+    sizes={project.id === 'dantes-game' ? '(max-aspect-ratio: 1/1) 105vw, (max-width: 760px) 105vw, 61vw' : '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'} />
 }
 
 export default function Showcase({ t, current, change, dark, onReady }) {
