@@ -2,7 +2,10 @@
 export function nightPreview(source) {
   // The portable edition already has the full image in memory.
   if (!source || !source.startsWith('/')) return undefined
-  return source.replace('/relit/', '/relit/preview/').replace(/\.png$/, '.webp')
+  const path = source.replace('/relit/', '/relit/preview/').replace(/\.png$/, '.webp')
+  // A Pages edge cached the HTML fallback at the initial 0176 URL during rollout.
+  // Use the same versioned URL in the head preload and the carousel.
+  return source.endsWith('/after-gameplay-0176.png') ? path + '?v=0176' : path
 }
 
 export default {
