@@ -1,6 +1,6 @@
 # Zhuangwei Liu — Portfolio
 
-The site brings together five independent projects, five commercial projects, three further objects and a profile. English, Simplified Chinese, Traditional Chinese and Japanese are available from the header.
+The site brings together five independent projects, five commercial projects, Jump & Dance under Further Work and a profile. English, Simplified Chinese, Traditional Chinese and Japanese are available from the header.
 
 ## Local development
 
@@ -22,7 +22,7 @@ For an offline review, run `pnpm portable` and open `review/Zhuangwei Liu.html` 
 - Edit project order, English and Simplified Chinese text, the project index and commercial image sequences in `src/content.js`. Traditional Chinese and Japanese translations and language detection are in `src/locales.js`. Additional controls are in `src/labels.js`.
 - The six gestures, captions and credits are kept in `src/afterGameplay.js`. Other image descriptions are in `src/descriptions.js`.
 - Keep existing hash links when changing project names. The routes include `#/projects`, `#/commercial`, `#/about`, `#/project/after-gameplay` and `#/commercial/hunger`.
-- The hero framing in `src/styles.css` is tailored to each cover. If changing the first cover, update the preload in `vite.config.js` and social image in `index.html`. When reordering gallery photos, check the cover, spreads and comparison positions in `src/Case.jsx`.
+- The hero framing in `src/styles.css` is tailored to each cover. The carousel and Selected Work open with AFTER GAMEPLAY, photograph 0176 (`interval-watch.jpg`). The preload reads the first project and its responsive sizes from `src/content.js`. Keep the sharing image in `index.html` aligned with the first cover. When reordering gallery photos, check the cover, spreads and comparison positions in `src/Case.jsx`.
 - Source photographs live in `public/assets`. On macOS, install cwebp and run `python3 scripts/optimize-images.py` to regenerate responsive sizes. Keep the manifest in `src/optimizedImagePaths.js` and the newly generated content-addressed files in `public/media/v2` together. Existing full-size derivatives in `public/media/v1` are still referenced. The image component retries the display file and then the original if a smaller file fails.
 - Syne (665) sets the large uppercase titles. Inter Tight (500) sets smaller headings and Inter sets body copy. These fonts and their OFL notices are in `public/fonts`. Chinese and Japanese use system sans-serif fonts.
 

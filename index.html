@@ -4,6 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#f8f7f4" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=zl2" data-dark="/favicon-dark.svg?v=zl2" type="image/svg+xml" sizes="any" />
     <script>
       // Match the device or a saved override before the first paint, even in the offline edition.
       {
@@ -16,7 +19,12 @@
         const dark = mode === 'dark' || (mode === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
         root.dataset.appearance = mode
         root.dataset.theme = root.style.colorScheme = dark ? 'dark' : 'light'
-        if (dark) document.querySelector('meta[name="theme-color"]').content = '#111214'
+        const icon = document.querySelector('link[rel="icon"][data-dark]')
+        icon.dataset.light = icon.getAttribute('href')
+        if (dark) {
+          document.querySelector('meta[name="theme-color"]').content = '#111214'
+          icon.href = icon.dataset.dark
+        }
       }
     </script>
     <!-- preload-home-cover -->
@@ -26,13 +34,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:title" content="Zhuangwei Liu — Designer & Contemporary Artist" />
     <meta property="og:description" content="Selected jewelry, wearable objects, contemporary art and commercial product work." />
-    <meta property="og:image" content="https://portfolio-website-fa4.pages.dev/assets/projects/forbidden-fruit/gallery/07.jpg" />
-    <meta property="og:image:alt" content="Forbidden Fruit, a wearable object by Zhuangwei Liu" />
+    <meta property="og:image" content="https://zhuangweiliu.com/assets/projects/after-gameplay/interval-watch.jpg" />
+    <meta property="og:image:alt" content="After Gameplay by Zhuangwei Liu, a hand holding the glass, wood and leather hourglass Interval" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="/fonts/inter-latin-v20.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/syne-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-tight-latin-variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>Zhuangwei Liu — Jewelry, Accessory & Product Designer</title>
     <script type="application/ld+json">
       {

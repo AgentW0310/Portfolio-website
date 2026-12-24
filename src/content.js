@@ -145,11 +145,11 @@ export const copy = {
       },
     ],
     archiveLabel: 'Selected objects & recognition',
-    archiveTitle: 'Further work',
+    archiveTitle: 'Further Work',
     archive: [
-      ['Jump & Dance', 'Olympic creative object', 'Runner-up — 2020 Tokyo Olympics Chinese Zodiac Creative Exhibition', '/assets/projects/other/jump-and-dance.png'],
-      ['The Lipsticks', 'Product concept', 'A modular cosmetic object developed through industrial design language', '/assets/projects/other/lipsticks.jpg'],
-      ['Silver Bullet', 'Product concept', 'A cosmetic object balancing mechanical precision and ritual', '/assets/projects/other/silver-bullet.jpg'],
+      ['Jump & Dance', 'Zodiac object', {
+        rank: 'Second Place', category: 'Rabbit Category', exhibition: 'Tokyo 2020 Olympic Expo · Chinese Zodiac Olympic Creative Exhibition',
+      }],
     ],
     commercialIntro: 'From embroidery placement on a cap to the fit of a stone-set earphone, these projects trace my work with brands, sample makers and suppliers.',
     commercial: {
@@ -291,9 +291,9 @@ export const copy = {
     archiveLabel: '其他作品与荣誉',
     archiveTitle: '其他物件',
     archive: [
-      ['跃动', '奥运主题创意物件', '2020 东京奥运·生肖奥运创意展生肖兔主题二等奖', '/assets/projects/other/jump-and-dance.png'],
-      ['The Lipsticks', '产品概念', '以模块化结构重构彩妆物件的开启、组合与使用方式', '/assets/projects/other/lipsticks.jpg'],
-      ['Silver Bullet', '产品概念', '在精密结构与日常仪式之间展开的彩妆物件', '/assets/projects/other/silver-bullet.jpg'],
+      ['跃动', '生肖物件', {
+        rank: '第二名', category: '生肖兔主题', exhibition: '东京2020·中华十二生肖奥林匹克创意大展',
+      }],
     ],
     commercialIntro: "从珠宝、配饰到节日礼盒和可穿戴设备，这些项目记录了我如何把设计推进到打样与生产。",
     commercial: {
@@ -350,19 +350,25 @@ Object.assign(copy, buildExtraLocales(copy.en))
 
 const covers = {
   'forbidden-fruit': '/assets/projects/forbidden-fruit/gallery/07.jpg',
-  'after-gameplay': '/assets/projects/after-gameplay/interval-grip.jpg',
   flow: '/assets/projects/am-i-lost/gallery/02.jpeg',
   'dantes-game': '/assets/projects/dantes-game/face.jpeg',
   peeping: '/assets/projects/peeping/cover.jpg',
 }
 
 export const pad = n => String(n).padStart(2, '0')
+// A cover preload must match the responsive image in the carousel.
+export function heroSizes(id) {
+  if (id === 'dantes-game') return '(max-aspect-ratio: 1/1) 105vw, (max-width: 760px) 105vw, 61vw'
+  if (id === 'after-gameplay') return '(max-aspect-ratio: 1/1) max(100vw, 98svh), max(78vw, 150svh)'
+  return '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'
+}
 const commercialOrder = ['hunger', 'dunhuang', 'ring', 'cat', 'cap']
 const hungerPairs = [1, 6, 0, 5, 2, 7, 3, 8, 4, 9]
 for (const [lang, t] of Object.entries(copy)) {
-  const [fruit, ...others] = t.projects
-  t.projects = [fruit, afterGameplay[lang], ...others].map((item, index) => ({
-    ...item, no: pad(index + 1), hero: covers[item.id], indexCover: item.id === 'forbidden-fruit' ? item.media.at(-1) : item.cover, href: '#/project/' + item.id,
+  // The carousel, both work indexes and the project neighbours share this order.
+  t.projects = [afterGameplay[lang], ...t.projects].map((item, index) => ({
+    ...item, no: pad(index + 1), hero: covers[item.id] ?? item.cover,
+    indexCover: item.id === 'forbidden-fruit' ? item.media.at(-1) : item.cover, href: '#/project/' + item.id,
   }))
   t.commissions = commercialOrder.map((id, i) => ({
     ...t.commercial[id], id, no: pad(i + 1), href: '#/commercial/' + id,

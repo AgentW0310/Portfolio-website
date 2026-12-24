@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { Icon, Mark } from './Marks'
 import { languageOptions } from './locales'
 import { labels } from './labels'
+import { jumpHref } from './jumpData'
 
 function Picker({ name, open, setPicker, title, current, options, onSelect, children }) {
   const wrapper = useRef()
@@ -82,13 +83,17 @@ export default function Header({ t, select, home, route, darkCover, appearance, 
   }, [route])
   useEffect(() => { menu.current.close(); setPicker(null) }, [route])
   const currentLanguage = languageOptions.find(o => o.key === t.lang)
-  const links = ['#/projects', '#/commercial', '#/about'].map((href, i) =>
-    <a key={href} className="menu-link" href={href} aria-current={route === href ? 'location' : undefined}>{t.nav[i+1]}</a>)
+  const current = route === jumpHref ? '#/further-work' : route
+  const links = [
+    ['#/projects', t.nav[1]], ['#/commercial', t.nav[2]],
+    ['#/further-work', t.archiveTitle], ['#/about', t.nav[3]],
+  ].map(([href, name]) =>
+    <a key={href} className="menu-link" href={href} aria-current={current === href ? 'location' : undefined}>{name}</a>)
   const contact = <a className="menu-link contact-link" href="#contact">{t.contact}<Icon size={14}/></a>
   return <>
     <a href="#main" className="skip">{labels[t.lang].skip}</a>
     <header className={'mast' + (!home || solid ? ' mast-solid' : darkCover ? ' mast-inverse' : '')}>
-      <a href="#/" className="brand" aria-label={'Zhuangwei Liu · ' + t.nav[0]}><Mark/>Zhuangwei Liu</a>
+      <a href="#/" className="brand" aria-label={'Zhuangwei Liu · ' + t.nav[0]}><Mark signature/></a>
       <nav className="mast-center" aria-label={t.ui.mainNavigation}>{links}</nav>
       <div className="mast-end">
         <Picker name="appearance" open={picker === 'appearance'} setPicker={setPicker}
@@ -106,7 +111,7 @@ export default function Header({ t, select, home, route, darkCover, appearance, 
       </div>
     </header>
     <dialog ref={menu} className="mobile-sheet" aria-label={t.ui.mainNavigation}>
-      <div className="sheet-header"><Mark/><button className="circle" aria-label={t.ui.closeMenu}
+      <div className="sheet-header"><Mark signature/><button className="circle" aria-label={t.ui.closeMenu}
         onClick={() => menu.current.close()}><Icon name="close"/></button></div>
       <nav onClick={e => { if (e.target.closest('a')) menu.current.close() }}>
         <a className="menu-link" href="#/">{t.nav[0]}</a>{links}{contact}

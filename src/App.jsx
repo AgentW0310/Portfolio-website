@@ -7,12 +7,15 @@ import Showcase from './Showcase'
 import Index from './Index'
 import { Profile, Footer } from './Profile'
 import Case from './Case'
+import JumpDance from './JumpDance'
+import { jumpHref, jumpText } from './jumpData'
 import Viewer from './Viewer'
 import useTheme from './useTheme'
 import pageTransition from './pageTransition'
 
 const motion = () => !matchMedia('(prefers-reduced-motion: reduce)').matches
-const homeRoutes = ['#/', '#/projects', '#/commercial']
+const homeRoutes = ['#/', '#/projects', '#/commercial', '#/further-work']
+const isSection = route => route !== '#/' && homeRoutes.includes(route)
 const hash = () => location.hash || '#/'
 
 function jump(id, animate) {
@@ -27,7 +30,7 @@ function jump(id, animate) {
 function useNavigation(route, navigate, closeViewer) {
   const lastRoute = useRef(route)
   useLayoutEffect(() => {
-    if (route === '#/projects' || route === '#/commercial') jump(route.slice(2), false)
+    if (isSection(route)) jump(route.slice(2), false)
     function visit(next, pop) {
       const prev = lastRoute.current
       const samePage = homeRoutes.includes(prev) && homeRoutes.includes(next)
@@ -39,7 +42,7 @@ function useNavigation(route, navigate, closeViewer) {
           document.getElementById('main')?.focus({ preventScroll: true })
           window.scrollTo({ top: restore, behavior: 'instant' })
         } else {
-          jump(next === '#/projects' || next === '#/commercial' ? next.slice(2) : 'main', samePage)
+          jump(isSection(next) ? next.slice(2) : 'main', samePage)
         }
       }
       if (!samePage && document.startViewTransition && motion()) pageTransition(update)
@@ -79,7 +82,8 @@ export default function App() {
   const t = copy[lang]
   const selected = [...t.projects, ...t.commissions].find(p => p.href === route)
   const profile = route === '#/about'
-  const home = !selected && !profile
+  const rabbit = route === jumpHref
+  const home = !selected && !profile && !rabbit
   useNavigation(route, setRoute, setViewer)
   // Native lazy loading starts several cards below the fold on phones.
   // Give the first night photograph the connection until it arrives or the visitor scrolls.
@@ -93,10 +97,15 @@ export default function App() {
     try { localStorage.setItem('portfolio-language', lang) } catch { /* private browsing */ }
   }, [lang, t])
   useEffect(() => {
-    const title = selected?.title || (profile ? t.nav[3] : route === '#/projects' ? t.nav[1] : route === '#/commercial' ? t.nav[2] : '')
+    const titles = {
+      '#/projects': t.nav[1], '#/commercial': t.nav[2], '#/about': t.nav[3],
+      '#/further-work': t.archiveTitle, [jumpHref]: t.archive[0][0],
+    }
+    const title = selected?.title || titles[route]
     document.title = title ? title + ' — Zhuangwei Liu' : 'Zhuangwei Liu — ' + t.ui.professionalTitle
-    document.querySelector('meta[name="description"]').content = selected?.statement || selected?.body || t.aboutBody
-  }, [route, t, selected, profile])
+    document.querySelector('meta[name="description"]').content = rabbit
+      ? jumpText[t.lang].statement : selected?.statement || selected?.body || t.aboutBody
+  }, [route, t, selected, rabbit])
   useEffect(() => {
     if (!motion() || !window.IntersectionObserver) return
     const reveal = new IntersectionObserver(entries => {
@@ -111,14 +120,16 @@ export default function App() {
   }, [route, list])
   const view = (title, items, initialIndex) => setViewer({ title, items, initialIndex })
   return <>
-    <Header t={t} select={setLang} home={home} darkCover={t.projects[slide].id === 'dantes-game'}
+    <Header t={t} select={setLang} home={home || rabbit} darkCover={home && t.projects[slide].id === 'dantes-game'}
       route={route} appearance={mode} chooseAppearance={choose}/>
     <main id="main" tabIndex={-1}>
       {home && <>
-        <Showcase t={t} current={slide} change={setSlide} dark={theme === 'dark'} onReady={unlockGrid}/>
-        <Index t={t} list={list} onList={setList} view={view} deferGrid={deferGrid && route === '#/' && theme === 'dark'}/>
+        <Showcase t={t} current={slide} change={setSlide} dark={theme === 'dark'} onReady={unlockGrid}
+          deferCover={route === '#/further-work'}/>
+        <Index t={t} list={list} onList={setList} deferGrid={deferGrid && route === '#/' && theme === 'dark'}/>
       </>}
       {selected && <Case key={selected.id} project={selected} t={t} view={view}/>}
+      {rabbit && <JumpDance t={t} view={view}/>}
       {profile && <Profile t={t}/>}
     </main>
     <Footer t={t}/>

@@ -120,9 +120,14 @@ svg { flex-shrink: 0 }
 }
 .mast-solid { background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(16px); height: 72px; border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent) }
 :root[data-theme="light"] .mast-inverse { color: white }
-.mark { width: 43px; height: 43px; transition: transform 1.3s var(--ease) }
-.brand { display: inline-flex; align-items: center; gap: 13px; justify-self: start; font-size: clamp(16px,1.28vw,23px); font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -.04em; white-space: nowrap }
-.brand:hover .mark { transform: rotate(103deg) }
+.mark { display: block; width: 52px; height: auto; aspect-ratio: 134 / 100 }
+.mark-signature { width: clamp(208px, 17vw, 298px); aspect-ratio: 763.027 / 100 }
+.brand, .footer-bottom a { display: inline-flex; align-items: center; min-height: 44px }
+.brand { justify-self: start }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .mark { transition: transform .48s var(--ease) }
+  .brand:hover .mark, .footer-bottom a:hover .mark { transform: translateY(-2px) }
+}
 .mast-center, .mast-end, .menu-link, .locale-button { display: flex; align-items: center }
 .mast-center { gap: clamp(30px, 3vw, 69px) }
 .mast-end { justify-self: end; gap: clamp(12px, 1.4vw, 36px) }
@@ -165,7 +170,7 @@ svg { flex-shrink: 0 }
 
 /* Photography and type move independently. The paper tint follows each plate. */
 [data-id="forbidden-fruit"] { --tint: #e5e4e2; --ground: #dedddb; --hot: var(--ruby) }
-[data-id="after-gameplay"] { --tint: #efe9f1; --ground: #ede8ef; --hot: #814038 }
+[data-id="after-gameplay"] { --tint: #fbfaff; --ground: #f3f4fb; --hot: #814038 }
 [data-id="flow"] { --tint: #c6d5db; --ground: #bdcdd5; --hot: #764331 }
 [data-id="dantes-game"] { --tint: #424144; --ground: #5e5d60; --hot: #e9b19c; color: white }
 [data-id="peeping"] { --tint: #9b9a9e; --ground: #aaa9ad; --hot: #523437 }
@@ -211,7 +216,6 @@ svg { flex-shrink: 0 }
   content: ''; position: absolute; inset: 0;
   background: linear-gradient(180deg,var(--tint) 0%, transparent 17%);
 }
-.stage-frame[data-id="after-gameplay"] img { width: 62%; height: 91%; object-position: 24% 14%; mask-image: linear-gradient(90deg,transparent,black 8%),linear-gradient(180deg,transparent,black 5%) }
 .stage-frame[data-id="flow"] img { width: 68%; height: 100%; object-position: 0% 20%; mask-image: linear-gradient(90deg, transparent,black 2%) }
 .stage-frame[data-id="peeping"] img { width: 67%; height: 100%; object-position: 70% 40%; mask-image: linear-gradient(90deg,transparent,black 23%) }
 .stage-frame[data-id="dantes-game"] img { width: 61%; height: 100%; object-position: center 37%; mask-image: linear-gradient(90deg,transparent,black 14%) }
@@ -308,11 +312,10 @@ svg { flex-shrink: 0 }
   .stage[data-id="flow"] .stage-meta { max-width: 32vw }
 }
 @media (1/1 < aspect-ratio <= 7/5) and (min-width: 761px) {
-  [data-theme="light"] .stage-frame:is([data-id="forbidden-fruit"],[data-id="after-gameplay"]) img {
+  [data-theme="light"] .stage-frame[data-id="forbidden-fruit"] img {
+    height: min(100%,83vw); object-position: 29% top;
     mask-image: linear-gradient(90deg, transparent, black 9%),linear-gradient(180deg, transparent, black 10%);
   }
-  [data-theme="light"] .stage-frame[data-id="forbidden-fruit"] img { height: min(100%,83vw); object-position: 29% top }
-  [data-theme="light"] .stage-frame[data-id="after-gameplay"] img { height: min(91%,70vw) }
 }
 @media (1/1 < aspect-ratio <= 11/10) and (min-width: 761px) {
   .stage[data-id="forbidden-fruit"] .stage-info { top: 61% }
@@ -325,14 +328,18 @@ svg { flex-shrink: 0 }
   .stage-meta b { flex: 0 0 6px; height: 6px }
   .stage-meta span { flex: 0 0 21px }
 }
-@media(max-width: 910px) {
+@media (min-width: 1041px) and (max-width: 1200px) {
+  .mast-center:lang(ja) { gap: 18px; font-size: 13px }
+}
+@media(max-width: 1040px) {
   .mast { display: flex; justify-content: space-between }
   .mast-center, .mast-end .contact-link { display: none }
   .mobile-toggle { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -9px }
   .mast-end { gap: 6px }
   .appearance-options { right: -48px }
-  .mast .mark, .sheet-header .mark { width: 33px; height: 33px }
-  .brand { gap: 9px; font-size: 15px }
+  .mark-signature { width: min(210px, 49vw) }
+}
+@media(max-width: 910px) {
   .stage-meta { font-size: 9px; letter-spacing: .08em }
 }
 @media(max-width: 760px), (max-aspect-ratio: 1/1) {
@@ -349,16 +356,15 @@ svg { flex-shrink: 0 }
     mask-image: linear-gradient(180deg, black 69%, transparent 100%);
   }
   .stage-frame[data-id="forbidden-fruit"] img { height: 60%; top: 4%; object-position: 46% center }
-  .stage-frame[data-id="after-gameplay"] img { height: min(56%,118vw); top: 8%; object-position: 30% 50% }
   .stage-frame[data-id="dantes-game"] img { object-position: center 34% }
   .stage-frame[data-id="peeping"] img { height: min(58%,121vw); top: 7%; object-position: 69% 45% }
-  .stage-frame:is([data-id="after-gameplay"],[data-id="peeping"]) > img {
+  .stage-frame[data-id="peeping"] > img {
     mask-image: linear-gradient(180deg, transparent, black 8%, black 69%, transparent);
   }
   .stage-frame[data-id]::after { background: linear-gradient(180deg, var(--tint) 4%, transparent 20%) }
   .stage-frame[data-id="flow"] img { height: 65% }
   .stage-frame[data-id="flow"]::after { background: linear-gradient(180deg, var(--tint) 2%, transparent 24%) }
-  .stage-frame[data-id="forbidden-fruit"]::after, .stage-frame[data-id="after-gameplay"]::after { background: linear-gradient(180deg, var(--tint) 6%, transparent 11%) }
+  .stage-frame[data-id="forbidden-fruit"]::after { background: linear-gradient(180deg, var(--tint) 6%, transparent 11%) }
   .stage-hit { left: 0; bottom: 39% }
   /* Anchor the caption to the 44px controls, independent of the number of lines. */
   .stage-info { transform: none; top: auto; bottom: calc(var(--keys-inset) + 44px + var(--keys-gap)); right: var(--edge) }
@@ -378,9 +384,8 @@ svg { flex-shrink: 0 }
   .scroll-link { display: none }
 }
 @media(max-width: 364px) {
-  .brand { font-size: 13px; gap: 6px }
+  .mark-signature { width: min(49vw, 100vw - 2 * var(--edge) - 136px) }
   .mast-end { gap: 0 }
-  .mast .mark { width: 29px; height: 29px }
   .stage-bottom { gap: 13px }
   .stage-meta { font-size: 8px; gap: 6px }
 }
@@ -444,9 +449,8 @@ svg { flex-shrink: 0 }
 .plate-info { display: flex; align-items: baseline; gap: 18px; padding-top: 19px }
 .plate-year { margin-left: auto; font-size: 14px }
 .plate-no { color: var(--ruby) }
-.plate-info h3, .archive-items h3 { font-size: clamp(22px,1.83vw,44px); line-height: 1.2 }
-.plate-info h3 { letter-spacing: var(--subhead-track) }
-.plate-info p, .archive-items p { margin-top: 8px; font-size: clamp(13px,1.02vw,19px); color: var(--secondary) }
+.plate-info h3 { font-size: clamp(22px,1.83vw,44px); line-height: 1.2; letter-spacing: var(--subhead-track) }
+.plate-info p { margin-top: 8px; font-size: clamp(13px,1.02vw,19px); color: var(--secondary) }
 .index-grid .plate-info svg, .index-list .hover-arrow { display: none }
 .index-list .plate { display: flex; align-items: center; gap: var(--edge); padding-block: 22px; border-top: 1px solid var(--rule) }
 .index-list .plate-image { flex: 0 0 13%; aspect-ratio: 1.48 }
@@ -454,7 +458,7 @@ svg { flex-shrink: 0 }
 .index-list .plate-info h3 { font-size: clamp(24px,2.6vw,60px) }
 .index-list .plate-info svg { transition: transform .45s var(--ease) }
 @media(hover:hover) {
-  .plate:hover img, .archive-items button:hover img { transform: scale(1.052) }
+  .plate:hover img { transform: scale(1.052) }
   .plate:hover .hover-arrow { opacity: 1; transform: none }
   .index-list .plate:hover .plate-info svg { transform: translate(4px,-4px) }
 }
@@ -476,13 +480,6 @@ svg { flex-shrink: 0 }
 .brand-links a.active { color: #fff }
 .brand-links a.active h3 { transform: translateX(7px) }
 .brand-links a.active svg { transform: none }
-.archive h2 { font-size: clamp(50px,5vw,100px) }
-.archive-items { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw; margin-top: 3.5vw }
-.archive-items button { text-align: left; align-self: start }
-.archive-items .plate-image { background: white; aspect-ratio: 1.4 }
-.archive-items img { object-fit: contain; mix-blend-mode: multiply }
-.archive-items h3 { margin-top: 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px }
-.archive-items p { max-width: 39ch; text-wrap: pretty }
 .profile-teaser { margin: var(--block) var(--edge) 0; padding: var(--block) 5vw; display: grid; grid-template-columns: 28% 1fr; align-items: center; gap: 10%; border-top: 1px solid var(--rule) }
 .profile-teaser p, .bio h2, .profile-section h2, .process h2 { font: 500 clamp(26px,2.85vw,70px)/1.16 var(--subhead); letter-spacing: var(--subhead-track); text-wrap: pretty }
 .profile-teaser p:not(:lang(en)), .bio h2:not(:lang(en)), .profile-section h2:not(:lang(en)), .process h2:not(:lang(en)) { font-size: clamp(24px,2.5vw,60px); line-height: 1.53 }
@@ -530,7 +527,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 .copy-btn span:not(:empty) { position: absolute; bottom: 103%; right: 0; font-size: 13px; width: max-content; padding: 7px 10px; background: #804145; color: white }
 .footer-bottom { border-top: 1px solid var(--rule); padding-top: 30px; gap: 25px; font-size: 12px }
 .footer-bottom span:last-child { margin-left: auto; font-size: 10px; letter-spacing: .08em }
-.footer-bottom a:hover .mark { transform: rotate(105deg) }
 
 /* Individual exhibitions */
 .case-toolbar, .case-toolbar div { justify-content: space-between; font-size: 14px }
@@ -619,7 +615,7 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   .view-switch { flex-shrink: 0; gap: 0 }
   .view-switch button { width: 39px; height: 39px }
   .view-switch svg { width: 16px }
-  .index-grid, .archive-items, .brand-index, .profile-section, .profile-teaser, .bio, .notes, .case-hero, .gestures, .process { display: block }
+  .index-grid, .brand-index, .profile-section, .profile-teaser, .bio, .notes, .case-hero, .gestures, .process { display: block }
   .index-grid .plate { margin-bottom: 46px }
   .index-grid .plate:last-child { width: 100%; margin-bottom: 0 }
   .index-grid .plate:last-child .plate-image, .index-grid .plate-image { aspect-ratio: 1.3 }
@@ -642,10 +638,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   .brand-links svg { margin-left: auto; transform: none; width: 15px }
   .brand-links a.active h3 { transform: none }
   .brand-links h3 { font-size: clamp(17px,4.65vw,24px) }
-  .archive-items { margin-top: 32px }
-  .archive-items button { display: block; width: 100%; margin-top: 38px }
-  .archive-items p { font-size: 14px }
-  .archive-items .plate-image { aspect-ratio: 1.64 }
   .profile-teaser { padding: 55px 0 70px }
   .profile-teaser img { width: 42%; margin-bottom: 26px }
   .profile-teaser p, .bio h2, .profile-section h2, .process h2 { font-size: clamp(32px,8.5vw,48px) }
@@ -719,13 +711,11 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   ::view-transition-new(root) { animation: open-page .46s var(--ease) both }
   @supports (animation-timeline: scroll()) {
     .stage-pictures { animation: drift linear both; animation-timeline: scroll(root); animation-range: 0 100svh }
-    .footer-bottom .mark { animation: turn linear both; animation-timeline: view() }
   }
 }
 @keyframes arrive { from { opacity: .25; transform: translateY(28px) } }
 @keyframes unveil { from { clip-path: inset(0 0 14% 0) } to { clip-path: inset(0) } }
 @keyframes drift { to { transform: translateY(16%) } }
-@keyframes turn { to { transform: rotate(240deg) } }
 @keyframes exit-page { to { opacity: 0; transform: translateY(-12px) } }
 @keyframes open-page { from { opacity: 0; transform: translateY(18px) } }
 @media(prefers-reduced-motion: reduce) {
@@ -756,7 +746,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 }
 @media(max-width: 760px) and (max-height: 760px) and (max-aspect-ratio: 1/1) {
   .stage-frame[data-id="forbidden-fruit"] img { height: 54%; object-position: 45% 50% }
-  .stage-frame[data-id="after-gameplay"] img { height: 53% }
   .stage-frame[data-id="dantes-game"] img { height: 56% }
 }
 @media (max-height: 650px) and (max-aspect-ratio: 1/1) {
@@ -794,9 +783,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
   --focus: 29% top;
   --fade: 8%;
   background: var(--studio);
-}
-[data-theme="dark"] .stage-frame[data-id="after-gameplay"] {
-  --spread: 64%; --height: min(94%,70vw); --focus: 19% 13%;
 }
 [data-theme="dark"] .stage-frame[data-id="flow"] {
   --spread: 70%; --height: min(100%,76vw); --focus: 0% 24%; --fade: 1.5%;
@@ -844,9 +830,6 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
     --spread: 100%; --end: 66%; --height: min(124vw, calc(var(--end) - 46px));
     --focus: 44% center;
   }
-  [data-theme="dark"] .stage-frame[data-id="after-gameplay"] {
-    --end: 65%; --height: min(115vw, calc(var(--end) - 58px)); --focus: 24% center;
-  }
   [data-theme="dark"] .stage-frame[data-id="flow"] {
     --end: 67%; --height: min(114vw, calc(var(--end) - 34px)); --focus: 15% 38%;
   }
@@ -874,6 +857,30 @@ footer { background: var(--foot); color: #f8f7f4; padding-block: clamp(52px,6.2v
 }
 @media (max-height:760px) and (max-aspect-ratio:1/1) {
   [data-theme="dark"] .stage .stage-frame[data-id] { --end: 56% }
+}
+
+/* 0176 is framed through the upper wooden cap. Keep the glass and the grip
+   registered across the day photograph, night preview and full exposure. */
+[data-theme] .stage .stage-frame[data-id="after-gameplay"] {
+  --spread: 78%; --height: 100%; --focus: 86% 42%; --fade: 23%;
+}
+[data-theme="light"] .stage-frame[data-id="after-gameplay"] > img {
+  width: var(--spread); height: var(--height); object-position: var(--focus);
+  mask-image: linear-gradient(90deg, transparent, black 30%);
+}
+@media (max-aspect-ratio:1/1), (max-width:760px) and (min-height:601px), (max-width:760px) and (aspect-ratio < 4/3) {
+  [data-theme] .stage .stage-frame[data-id="after-gameplay"] {
+    --spread: 100%; --end: 65%; --height: var(--end); --focus: 92% 39%;
+  }
+  [data-theme="light"] .stage-frame[data-id="after-gameplay"] > img {
+    mask-image: linear-gradient(180deg, black 75%, transparent);
+  }
+  [data-theme="light"] .stage-frame[data-id="after-gameplay"]::after {
+    background: linear-gradient(180deg, var(--tint), transparent 16%);
+  }
+}
+@media (max-height:760px) and (max-aspect-ratio:1/1) {
+  [data-theme] .stage .stage-frame[data-id="after-gameplay"] { --end: 58% }
 }
 @media (prefers-reduced-motion:no-preference) {
   [data-theme="dark"] .stage-frame.is-current > :is(img,.night-exposure) { animation: studio-arrive 1.65s var(--ease) }

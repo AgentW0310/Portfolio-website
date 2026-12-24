@@ -3,7 +3,7 @@ import { Icon } from './Marks'
 import { labels } from './labels'
 import { pad } from './content'
 import ProjectImage from './ProjectImage'
-import { describeImage } from './descriptions'
+import { JumpFeature } from './JumpDance'
 
 function Selected({ t, list, onList, deferGrid }) {
   const l = labels[t.lang]
@@ -59,28 +59,21 @@ function Commercial({ t }) {
   </section>
 }
 
-function Archive({ t, view }) {
-  const items = t.archive.map(([name, type, note, src]) => ({
-    src, alt: describeImage(src, t.lang) || name, caption: name + ' · ' + note,
-  }))
-  return <section className="archive section">
-    <h2 className="heading">{t.archiveTitle}</h2>
-    <div className="archive-items">
-      {t.archive.map(([name, type, note, src], i) => <button key={src} data-reveal="" onClick={() => view(t.archiveTitle, items, i)}>
-        <div className="plate-image"><ProjectImage src={src} alt="" sizes="(min-width: 761px) 30vw, 90vw" loading="lazy"/></div>
-        <h3>{name}<Icon name="expand" size={16}/></h3>
-        <p>{note}</p>
-      </button>)}
+function Archive({ t }) {
+  return <section className="archive section" id="further-work" tabIndex={-1}>
+    <div className="section-heading">
+      <h2 className="heading">{t.archiveTitle} <sup>({pad(t.archive.length)})</sup></h2>
     </div>
+    <JumpFeature t={t}/>
   </section>
 }
 
-export default function Index({ t, list, onList, view, deferGrid }) {
+export default function Index({ t, list, onList, deferGrid }) {
   const l = labels[t.lang]
   return <>
     <Selected t={t} list={list} onList={onList} deferGrid={deferGrid}/>
     <Commercial t={t}/>
-    <Archive t={t} view={view}/>
+    <Archive t={t}/>
     <section className="profile-teaser section" data-reveal="">
       <ProjectImage loading="lazy" alt={t.ui.portrait} src="/assets/profile-zhuangwei.png" sizes="30vw"/>
       <div>

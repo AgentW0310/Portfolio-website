@@ -1,10 +1,13 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import { copy, heroSizes } from './src/content.js'
 import images from './src/optimizedImagePaths.js'
 import nightCovers, { nightPreview } from './src/nightCovers.js'
+import { jumpCover, jumpHref, jumpImage, jumpPreview } from './src/jumpData.js'
 
-const first = images['/assets/projects/forbidden-fruit/gallery/07.jpg']
-const firstNight = nightCovers['forbidden-fruit']
+const opening = copy.en.projects[0]
+const first = images[opening.hero]
+const firstNight = nightCovers[opening.id]
 const otherPreviews = Object.values(nightCovers).filter(path => path !== firstNight).map(nightPreview)
 
 export default defineConfig({
@@ -36,9 +39,18 @@ export default defineConfig({
               cover.id = 'home-cover-preload'
               cover.href = ${JSON.stringify(first.src)}
               cover.imageSrcset = ${JSON.stringify(first.srcSet)}
-              cover.imageSizes = '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'
+              cover.imageSizes = ${JSON.stringify(heroSizes(opening.id))}
               document.head.appendChild(cover)
             }
+          } else if (location.hash === '${jumpHref}' || location.hash === '#/further-work') {
+            const cover = document.createElement('link')
+            cover.rel = 'preload'
+            cover.as = 'image'
+            cover.fetchPriority = 'high'
+            cover.href = location.hash === '${jumpHref}'
+              ? (navigator.connection?.saveData ? '${jumpImage(jumpCover)}' : '${jumpPreview}')
+              : '${jumpImage('flight')}'
+            document.head.appendChild(cover)
           }</script>`
         return html.replace('<!-- preload-home-cover -->', preload)
       },

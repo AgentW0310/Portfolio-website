@@ -288,9 +288,9 @@ export function buildExtraLocales(base) {
     archiveLabel: '其他作品與榮譽',
     archiveTitle: '其他物件',
     archive: [
-      ['躍動', '奧運主題創意物件', '2020 東京奧運·生肖奧運創意展生肖兔主題二等獎', '/assets/projects/other/jump-and-dance.png'],
-      ['The Lipsticks', '產品概念', '以模組化結構重新思考彩妝物件的開啟、組合與使用方式', '/assets/projects/other/lipsticks.jpg'],
-      ['Silver Bullet', '產品概念', '在精密結構與日常儀式之間展開的彩妝物件', '/assets/projects/other/silver-bullet.jpg'],
+      ['躍動', '生肖物件', {
+        rank: '第二名', category: '生肖兔主題', exhibition: '東京2020·中華十二生肖奧林匹克創意大展',
+      }],
     ],
     commercialIntro: "從珠寶、配飾到節慶禮盒和穿戴式裝置，這些專案記錄了我如何把設計推進到打樣與生產。",
     commercial: {
@@ -384,9 +384,9 @@ export function buildExtraLocales(base) {
     archiveLabel: 'その他の作品と受賞',
     archiveTitle: 'その他のオブジェ',
     archive: [
-      ['躍動', 'オリンピックをテーマにしたクリエイティブオブジェ', '2020 東京オリンピック干支クリエイティブ展・兎部門 二等賞', '/assets/projects/other/jump-and-dance.png'],
-      ['The Lipsticks', 'プロダクトコンセプト', 'モジュール構造によって化粧品の開閉、組み合わせ、使用方法を再考したプロダクト', '/assets/projects/other/lipsticks.jpg'],
-      ['Silver Bullet', 'プロダクトコンセプト', '機械的な精度と日常の儀式性を両立させたコスメティックオブジェ', '/assets/projects/other/silver-bullet.jpg'],
+      ['躍動', '干支のオブジェ', {
+        rank: '第2位', category: '兎部門', exhibition: '東京2020・中華十二支オリンピック創作展',
+      }],
     ],
     commercialIntro: "ジュエリーやアクセサリー、ギフトからウェアラブル機器まで。デザインを試作し、製品へと仕上げていく過程を紹介します。",
     commercial: {

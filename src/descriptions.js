@@ -255,16 +255,6 @@ const photos = {
     '金色薄片错落层叠成一只腾跃的兔子，图中展示三个角度。',
     '金色薄片錯落層疊成一隻騰躍的兔子，圖中展示三個角度。',
     '薄い金色の板をずらして重ねた、跳ねるウサギを三方向から見た図。'],
-  'projects/other/lipsticks': [
-    'A black and gold lipstick shown closed, open and separated into threaded parts.',
-    '黑金色口红的闭合、开启状态，以及带螺纹的拆解部件。',
-    '黑金色口紅的閉合、開啟狀態，以及帶螺紋的拆解部件。',
-    '黒と金の口紅を閉じた状態、開けた状態、ねじ式の部品に分けた状態で示した図。'],
-  'projects/other/silver-bullet': [
-    'A silver bullet-shaped case splits at the tip to reveal red and ivory lipstick halves.',
-    '银色子弹形外壳从顶端分开，露出红色和象牙白色的两半膏体。',
-    '銀色子彈形外殼從頂端分開，露出紅色和象牙白色的兩半膏體。',
-    '弾丸の形をした銀色のケースの先端が二つに開き、赤とアイボリーの二色の口紅がのぞく。'],
 
   'commercial/black-cat/cover': [
     'A black cat earring peeks over a silver star, its curled tail dangling below.',

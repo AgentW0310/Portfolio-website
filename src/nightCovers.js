@@ -7,7 +7,7 @@ export function nightPreview(source) {
 
 export default {
   'forbidden-fruit': '/media/relit/forbidden-fruit.png',
-  'after-gameplay': '/media/relit/after-gameplay.png',
+  'after-gameplay': '/media/relit/after-gameplay-0176.png',
   flow: '/media/relit/flow.png',
   'dantes-game': '/media/relit/dantes-game.png',
   peeping: '/media/relit/peeping.png',

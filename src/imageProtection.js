@@ -1,5 +1,5 @@
 // Include interactive layers in front of the photographs, without blocking text menus.
-const artwork = 'img, .mark, .stage-hit, .stage-pictures, .plate-image, .brand-photo, .photograph, .film-stage button, .compare-view, .art-viewer__stage'
+const artwork = 'img, .mark, .stage-hit, .stage-pictures, .plate-image, .brand-photo, .photograph, .film-stage button, .compare-view, .art-viewer__stage, .jump-art, [data-jump-plate]'
 const overImage = target => target.matches?.('.stage') || target.closest?.(artwork)
 
 document.addEventListener('contextmenu', event => {

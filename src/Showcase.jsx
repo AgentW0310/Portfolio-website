@@ -1,11 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Icon } from './Marks'
-import { pad } from './content'
+import { heroSizes, pad } from './content'
 import ProjectImage from './ProjectImage'
 import { labels } from './labels'
 import nightCovers, { nightPreview } from './nightCovers'
 import { trackpadSwipe } from './trackpad'
+import useNearViewport from './useNearViewport'
 
 function DisplayTitle({ project }) {
   const words = project.id === 'after-gameplay' ? ['After', 'Gameplay'] : project.title.split(' ')
@@ -55,14 +56,14 @@ function Cover({ project, dark, current, hidden, onReady }) {
       onError={() => setPreviewFailed(true)}/>}
   </div>
   if (hidden) return null
-  return <ProjectImage {...shared} src={project.hero} onError={ready}
-    sizes={project.id === 'dantes-game' ? '(max-aspect-ratio: 1/1) 105vw, (max-width: 760px) 105vw, 61vw' : '(max-width: 760px) max(100vw, 78svh), max(80vw, 135svh)'} />
+  return <ProjectImage {...shared} src={project.hero} onError={ready} sizes={heroSizes(project.id)} />
 }
 
-export default function Showcase({ t, current, change, dark, onReady }) {
+export default function Showcase({ t, current, change, dark, onReady, deferCover }) {
   const { projects, ui } = t
   const active = projects[current]
   const section = useRef()
+  const showCover = useNearViewport(section, !deferCover)
   const gesture = useRef()
   const suppress = useRef(0)
   const [wheel] = useState(trackpadSwipe)
@@ -190,7 +191,7 @@ export default function Showcase({ t, current, change, dark, onReady }) {
       }
     }}>
     <div className="stage-pictures" aria-hidden="true">
-      {projects.map((p, i) => {
+      {showCover && projects.map((p, i) => {
         const hidden = i !== current && i !== outgoing?.index
         const warm = i === neighbour
         if (hidden && !preload && !warm) return null

@@ -600,18 +600,6 @@ export default {
     "src": "/media/v1/projects/other/jump-and-dance.png.webp",
     "srcSet": "/media/v2/74ec03161ddbc7bef23e.webp 240w, /media/v2/7098bec2676da0fe18bf.webp 512w, /media/v2/1ad9ab4747ff4c7c2748.webp 960w, /media/v1/projects/other/jump-and-dance.png.webp 2048w"
   },
-  "/assets/projects/other/lipsticks.jpg": {
-    "width": 2048,
-    "height": 1771,
-    "src": "/media/v1/projects/other/lipsticks.jpg.webp",
-    "srcSet": "/media/v2/1a876a91162f8bc509e4.webp 240w, /media/v2/3b2221a700af00ae033c.webp 512w, /media/v2/8cb7d5b4b08272e9a983.webp 960w, /media/v1/projects/other/lipsticks.jpg.webp 2048w"
-  },
-  "/assets/projects/other/silver-bullet.jpg": {
-    "width": 2560,
-    "height": 1986,
-    "src": "/assets/projects/other/silver-bullet.jpg",
-    "srcSet": "/media/v2/215afc4c12d73311874f.webp 240w, /media/v2/b48cc3ee77c561c7e7c3.webp 512w, /media/v2/4b59cb7fe7f03db147a4.webp 960w, /assets/projects/other/silver-bullet.jpg 2560w"
-  },
   "/assets/projects/peeping/back.jpg": {
     "width": 2048,
     "height": 1366,

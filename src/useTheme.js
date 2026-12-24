@@ -32,6 +32,8 @@ export default function useTheme() {
     root.dataset.appearance = mode
     root.dataset.theme = root.style.colorScheme = theme
     document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#111214' : '#f8f7f4'
+    const icon = document.querySelector('link[rel="icon"][data-dark]')
+    if (icon.getAttribute('href') !== icon.dataset[theme]) icon.href = icon.dataset[theme]
   }, [mode, theme])
 
   useLayoutEffect(() => {
