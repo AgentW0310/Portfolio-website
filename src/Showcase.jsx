@@ -70,7 +70,10 @@ export default function Showcase({ t, current, change, dark, onReady, deferCover
   const [previous, setPrevious] = useState(null)
   const [neighbour, setNeighbour] = useState(null)
   const wrap = index => (index + projects.length) % projects.length
-  const outgoing = previous?.dark === dark && previous.index !== current ? previous : null
+  const transition = previous?.dark === dark ? previous : null
+  // Reversing before the new photo paints returns to the layer still on screen.
+  const resumed = transition?.index === current
+  const outgoing = resumed ? null : transition
   // Keep the four other WebPs mounted and decoded across rapid swipes. Only the
   // current slide starts a PNG. Offline copies have no separate previews.
   const preload = dark && !navigator.connection?.saveData && !!nightPreview(nightCovers[active.id])
@@ -181,7 +184,8 @@ export default function Showcase({ t, current, change, dark, onReady, deferCover
     }
   }
   return <section ref={section} className="stage" data-id={active.id} aria-label={ui.showcaseSlides}
-    data-gesture={outgoing?.input === 'wheel' || outgoing?.input === 'touch' ? '' : undefined}
+    data-gesture={transition?.input === 'wheel' || transition?.input === 'touch' ? '' : undefined}
+    data-resumed={resumed ? '' : undefined}
     onPointerDown={start} onPointerMove={move} onPointerUp={end} onPointerCancel={end}
     onLostPointerCapture={e => { if (e.target === e.currentTarget) end(e) }}
     onClickCapture={e => {

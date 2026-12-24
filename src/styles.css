@@ -238,6 +238,9 @@ svg { flex-shrink: 0 }
     animation-play-state: paused;
   }
   .stage-pictures:not(:has(.is-current img[data-ready])) .is-out { animation-play-state: paused }
+  /* The underlying image never left the screen. Keep it at full opacity and scale. */
+  .stage[data-resumed] .stage-frame.is-current,
+  .stage[data-resumed] .stage-frame.is-current > :is(img,.night-exposure) { animation: none }
 }
 .stage-info { position: absolute; z-index: 1; left: var(--edge); top: 53.4%; transform: translateY(-50%); pointer-events: none }
 .stage-meta { display: flex; align-items: center; gap: 14px; margin: 0 0 clamp(26px,3.6vh,62px) 4px; animation: enter .7s var(--ease) }
